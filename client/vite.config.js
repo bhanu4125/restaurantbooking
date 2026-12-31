@@ -19,6 +19,11 @@ export default defineConfig({
         target: apiTarget,
         changeOrigin: true,
       },
+      '/socket.io': {
+        target: apiTarget,
+        changeOrigin: true,
+        ws: true,
+      },
     },
   },
   preview: {
@@ -31,6 +36,7 @@ export default defineConfig({
           react: ['react', 'react-dom', 'react-router-dom'],
           motion: ['framer-motion'],
           data: ['@tanstack/react-query', 'axios'],
+          realtime: ['socket.io-client'],
         },
       },
     },

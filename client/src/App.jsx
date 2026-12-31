@@ -4,6 +4,7 @@ import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
 import { useAuth } from './hooks/useAuth.js';
+import { useRealtimeTables } from './hooks/useRealtimeTables.js';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import StyleguidePage from './pages/StyleguidePage.jsx';
 
@@ -218,6 +219,9 @@ function HomePage() {
 }
 
 export default function App() {
+  // Bridge Socket.IO broadcasts (table / reservation / waitlist) into TanStack Query.
+  useRealtimeTables();
+
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
