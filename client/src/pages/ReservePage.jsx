@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import Footer from '../components/landing/Footer.jsx';
 import Navbar from '../components/landing/Navbar.jsx';
 import ReservationSummarySidebar from '../components/reserve/ReservationSummarySidebar.jsx';
+import StepDateTime from '../components/reserve/StepDateTime.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { cn } from '../utils/cn.js';
 
@@ -52,8 +53,11 @@ export default function ReservePage() {
     }));
   }, [user]);
 
-  const _updateBooking = (patch) => {
+  const updateBooking = (patch) => {
     setBooking((prev) => ({ ...prev, ...patch }));
+    if (patch.date !== undefined || patch.partySize !== undefined || patch.zone !== undefined || patch.timeSlot !== undefined) {
+      if (!patch.tableId) _setSelectedTable(null);
+    }
   };
 
   const canAdvance = () => {
@@ -130,9 +134,16 @@ export default function ReservePage() {
               <h2 className="mt-2 font-display text-3xl uppercase text-ink">
                 {STEPS[step - 1].label}
               </h2>
-              <p className="mt-2 text-sm text-ink-muted">
-                Wizard step {step} container ready for interactive controls.
-              </p>
+
+              <div className="mt-6">
+                {step === 1 ? (
+                  <StepDateTime booking={booking} onChange={updateBooking} />
+                ) : (
+                  <p className="text-sm text-ink-muted">
+                    Wizard step {step} container ready for interactive controls.
+                  </p>
+                )}
+              </div>
 
               <div className="mt-8 flex items-center justify-between gap-4 border-t border-hairline pt-6">
                 <button
