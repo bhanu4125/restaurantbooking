@@ -11,6 +11,7 @@ import { useToast } from './hooks/useToast.js';
 import AccountPage from './pages/AccountPage.jsx';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage.jsx';
 import AdminFloorPage from './pages/admin/AdminFloorPage.jsx';
+import AdminReservationsPage from './pages/admin/AdminReservationsPage.jsx';
 import BookingConfirmationPage from './pages/BookingConfirmationPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
@@ -85,6 +86,7 @@ export default function App() {
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminDashboardPage />} />
               <Route path="floor" element={<AdminFloorPage />} />
+              <Route path="reservations" element={<AdminReservationsPage />} />
             </Route>
           </Route>
 
