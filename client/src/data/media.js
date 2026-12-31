@@ -90,6 +90,30 @@ export const media = {
       },
     },
   },
+  occasions: {
+    categories: {
+      starters: {
+        src: unsplash('photo-1540189549336-e6e99c3679fe', 800),
+        alt: 'A bright seasonal starter plate',
+      },
+      mains: {
+        src: unsplash('photo-1544025162-d76694265947', 800),
+        alt: 'A fire-kissed main course',
+      },
+      seafood: {
+        src: unsplash('photo-1519708227418-c8fd9a32b7a2', 800),
+        alt: 'A delicate seafood plate',
+      },
+      desserts: {
+        src: unsplash('photo-1563805042-7684c019e1cb', 800),
+        alt: 'An elegant dessert finished with sugar',
+      },
+      drinks: {
+        src: unsplash('photo-1551024709-8f23befc6f87', 800),
+        alt: 'A hand-crafted cocktail from the bar',
+      },
+    },
+  },
 };
 
 export default media;
