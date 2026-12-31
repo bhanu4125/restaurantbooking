@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { CalendarDays, LogOut, Save, UserRound } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import MyReservationsTab from '../components/account/MyReservationsTab.jsx';
+import VerifiedReviewModal from '../components/account/VerifiedReviewModal.jsx';
 import Footer from '../components/landing/Footer.jsx';
 import Navbar from '../components/landing/Navbar.jsx';
 import Badge from '../components/ui/Badge.jsx';
@@ -21,6 +22,7 @@ export default function AccountPage() {
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState('reservations');
+  const [reviewReservation, setReviewReservation] = useState(null);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [dietaryPreferences, setDietaryPreferences] = useState([]);
@@ -133,7 +135,7 @@ export default function AccountPage() {
 
         <div className="mt-8">
           {activeTab === 'reservations' ? (
-            <MyReservationsTab />
+            <MyReservationsTab onLeaveReview={(res) => setReviewReservation(res)} />
           ) : (
             <form onSubmit={handleSaveProfile} className="ambra-card max-w-2xl space-y-6 p-6 sm:p-8">
               <div>
@@ -209,6 +211,11 @@ export default function AccountPage() {
       </main>
 
       <Footer />
+
+      <VerifiedReviewModal
+        reservation={reviewReservation}
+        onClose={() => setReviewReservation(null)}
+      />
     </div>
   );
 }
