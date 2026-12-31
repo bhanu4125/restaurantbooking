@@ -1,34 +1,37 @@
-import { useCallback } from 'react';
+import { lazy, Suspense, useCallback } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import AdminLayout from './components/admin/AdminLayout.jsx';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
+import RouteLoader from './components/routing/RouteLoader.jsx';
 import RouteMetaManager from './components/routing/RouteMetaManager.jsx';
 import ErrorBoundary from './components/ui/ErrorBoundary.jsx';
 import { QuickReserveProvider } from './context/QuickReserveContext.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
 import { useToast } from './hooks/useToast.js';
-import AccountPage from './pages/AccountPage.jsx';
-import AdminAnalyticsPage from './pages/admin/AdminAnalyticsPage.jsx';
-import AdminDashboardPage from './pages/admin/AdminDashboardPage.jsx';
-import AdminFloorPage from './pages/admin/AdminFloorPage.jsx';
-import AdminInquiriesPage from './pages/admin/AdminInquiriesPage.jsx';
-import AdminMenuPage from './pages/admin/AdminMenuPage.jsx';
-import AdminReservationsPage from './pages/admin/AdminReservationsPage.jsx';
-import AdminWaitlistPage from './pages/admin/AdminWaitlistPage.jsx';
-import BookingConfirmationPage from './pages/BookingConfirmationPage.jsx';
-import ContactPage from './pages/ContactPage.jsx';
-import EventsPage from './pages/EventsPage.jsx';
-import GalleryPage from './pages/GalleryPage.jsx';
 import HomePage from './pages/HomePage.jsx';
-import LoginPage from './pages/LoginPage.jsx';
-import ManageBookingPage from './pages/ManageBookingPage.jsx';
-import MenuPage from './pages/MenuPage.jsx';
-import NotFoundPage from './pages/NotFoundPage.jsx';
-import RegisterPage from './pages/RegisterPage.jsx';
-import ReservePage from './pages/ReservePage.jsx';
-import StoryPage from './pages/StoryPage.jsx';
-import StyleguidePage from './pages/StyleguidePage.jsx';
+
+const MenuPage = lazy(() => import('./pages/MenuPage.jsx'));
+const ReservePage = lazy(() => import('./pages/ReservePage.jsx'));
+const BookingConfirmationPage = lazy(() => import('./pages/BookingConfirmationPage.jsx'));
+const ManageBookingPage = lazy(() => import('./pages/ManageBookingPage.jsx'));
+const StoryPage = lazy(() => import('./pages/StoryPage.jsx'));
+const GalleryPage = lazy(() => import('./pages/GalleryPage.jsx'));
+const EventsPage = lazy(() => import('./pages/EventsPage.jsx'));
+const ContactPage = lazy(() => import('./pages/ContactPage.jsx'));
+const LoginPage = lazy(() => import('./pages/LoginPage.jsx'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage.jsx'));
+const AccountPage = lazy(() => import('./pages/AccountPage.jsx'));
+const StyleguidePage = lazy(() => import('./pages/StyleguidePage.jsx'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
+
+const AdminLayout = lazy(() => import('./components/admin/AdminLayout.jsx'));
+const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage.jsx'));
+const AdminFloorPage = lazy(() => import('./pages/admin/AdminFloorPage.jsx'));
+const AdminReservationsPage = lazy(() => import('./pages/admin/AdminReservationsPage.jsx'));
+const AdminWaitlistPage = lazy(() => import('./pages/admin/AdminWaitlistPage.jsx'));
+const AdminMenuPage = lazy(() => import('./pages/admin/AdminMenuPage.jsx'));
+const AdminInquiriesPage = lazy(() => import('./pages/admin/AdminInquiriesPage.jsx'));
+const AdminAnalyticsPage = lazy(() => import('./pages/admin/AdminAnalyticsPage.jsx'));
 
 export default function App() {
   const { toast } = useToast();
@@ -68,40 +71,42 @@ export default function App() {
     <ErrorBoundary>
       <QuickReserveProvider>
         <RouteMetaManager />
-        <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/menu" element={<MenuPage />} />
-      <Route path="/story" element={<StoryPage />} />
-      <Route path="/gallery" element={<GalleryPage />} />
-      <Route path="/events" element={<EventsPage />} />
-      <Route path="/contact" element={<ContactPage />} />
-      <Route path="/reserve" element={<ReservePage />} />
-      <Route path="/reservation-confirmed" element={<BookingConfirmationPage />} />
-      <Route path="/manage-booking" element={<ManageBookingPage />} />
+        <Suspense fallback={<RouteLoader />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/menu" element={<MenuPage />} />
+            <Route path="/reserve" element={<ReservePage />} />
+            <Route path="/reservation-confirmed" element={<BookingConfirmationPage />} />
+            <Route path="/manage-booking" element={<ManageBookingPage />} />
+            <Route path="/story" element={<StoryPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/events" element={<EventsPage />} />
+            <Route path="/contact" element={<ContactPage />} />
 
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
 
-      <Route element={<ProtectedRoute />}>
-        <Route path="/account" element={<AccountPage />} />
-      </Route>
-
-          <Route element={<AdminRoute />}>
-            <Route path="/admin" element={<AdminLayout />}>
-              <Route index element={<AdminDashboardPage />} />
-              <Route path="floor" element={<AdminFloorPage />} />
-              <Route path="reservations" element={<AdminReservationsPage />} />
-              <Route path="waitlist" element={<AdminWaitlistPage />} />
-              <Route path="menu" element={<AdminMenuPage />} />
-              <Route path="inquiries" element={<AdminInquiriesPage />} />
-              <Route path="analytics" element={<AdminAnalyticsPage />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="/account" element={<AccountPage />} />
             </Route>
-          </Route>
 
-      <Route path="/styleguide" element={<StyleguidePage />} />
+            <Route element={<AdminRoute />}>
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route index element={<AdminDashboardPage />} />
+                <Route path="floor" element={<AdminFloorPage />} />
+                <Route path="reservations" element={<AdminReservationsPage />} />
+                <Route path="waitlist" element={<AdminWaitlistPage />} />
+                <Route path="menu" element={<AdminMenuPage />} />
+                <Route path="inquiries" element={<AdminInquiriesPage />} />
+                <Route path="analytics" element={<AdminAnalyticsPage />} />
+              </Route>
+            </Route>
 
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+            <Route path="/styleguide" element={<StyleguidePage />} />
+
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
       </QuickReserveProvider>
     </ErrorBoundary>
   );
