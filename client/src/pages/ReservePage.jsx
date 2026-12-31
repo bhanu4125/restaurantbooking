@@ -1,13 +1,18 @@
-import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { ArrowLeft, ArrowRight, Check, Sparkles } from 'lucide-react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import Footer from '../components/landing/Footer.jsx';
 import Navbar from '../components/landing/Navbar.jsx';
 import ReservationSummarySidebar from '../components/reserve/ReservationSummarySidebar.jsx';
 import StepDateTime from '../components/reserve/StepDateTime.jsx';
 import StepFloorPlan from '../components/reserve/StepFloorPlan.jsx';
 import StepGuestDetails from '../components/reserve/StepGuestDetails.jsx';
+import StepPreOrder from '../components/reserve/StepPreOrder.jsx';
 import { useAuth } from '../hooks/useAuth.js';
+import { useToast } from '../hooks/useToast.js';
+import api from '../services/api.js';
+import { queryKeys } from '../services/queryKeys.js';
 import { cn } from '../utils/cn.js';
 
 const STEPS = [
@@ -25,10 +30,15 @@ const getTodayIso = () => new Date().toISOString().slice(0, 10);
  */
 export default function ReservePage() {
   const { user } = useAuth();
+  const { toast } = useToast();
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [searchParams] = useSearchParams();
   const initialZone = searchParams.get('zone') || 'All Rooms';
 
   const [step, setStep] = useState(1);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [booking, setBooking] = useState({
     date: getTodayIso(),
     partySize: 2,
@@ -44,6 +54,21 @@ export default function ReservePage() {
     preOrderItems: [],
   });
   const [selectedTable, setSelectedTable] = useState(null);
+
+  const { data: menuCatalog = [], isLoading: loadingMenu } = useQuery({
+    queryKey: [...queryKeys.menu, 'preorder'],
+    queryFn: async () => {
+      const response = await api.get('/menu', { params: { available: true } });
+      return response.data?.data?.items ?? [];
+    },
+    staleTime: 5 * 60_000,
+  });
+
+  const sortedPreOrderCatalog = useMemo(
+    () =>
+      [...menuCatalog].sort((a, b) => Number(Boolean(b.isSignature)) - Number(Boolean(a.isSignature))),
+    [menuCatalog],
+  );
 
   useEffect(() => {
     if (!user) return;
@@ -65,6 +90,55 @@ export default function ReservePage() {
   const handleSelectTable = (table) => {
     setSelectedTable(table);
     updateBooking({ tableId: table._id });
+  };
+
+  const handleConfirmBooking = async () => {
+    setSubmitting(true);
+    setSubmitError('');
+    try {
+      const response = await api.post('/reservations', {
+        tableId: booking.tableId,
+        date: booking.date,
+        timeSlot: booking.timeSlot,
+        partySize: Number(booking.partySize),
+        guestName: booking.guestName.trim(),
+        guestEmail: booking.guestEmail.trim(),
+        guestPhone: booking.guestPhone.trim(),
+        occasion: booking.occasion.trim(),
+        dietaryNotes: booking.dietaryNotes.trim(),
+        preOrderItems: booking.preOrderItems,
+      });
+
+      const reservation = response.data?.data?.reservation;
+      queryClient.invalidateQueries({ queryKey: queryKeys.availability });
+      queryClient.invalidateQueries({ queryKey: queryKeys.reservations });
+
+      toast({
+        variant: 'success',
+        title: 'Reservation confirmed',
+        description: reservation?.confirmationCode
+          ? `Confirmation code ${reservation.confirmationCode}`
+          : 'Your table at AMBRA is confirmed.',
+      });
+
+      navigate('/reservation-confirmed', {
+        state: {
+          reservation,
+          table: selectedTable,
+          timeSlotLabel: booking.timeSlotLabel,
+        },
+      });
+    } catch (err) {
+      const message = err?.message || 'Unable to complete your reservation. Please try again.';
+      setSubmitError(message);
+      toast({
+        variant: 'error',
+        title: 'Reservation failed',
+        description: message,
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const canAdvance = () => {
@@ -150,16 +224,28 @@ export default function ReservePage() {
                 ) : step === 3 ? (
                   <StepGuestDetails booking={booking} onChange={updateBooking} />
                 ) : (
-                  <p className="text-sm text-ink-muted">
-                    Wizard step {step} container ready for interactive controls.
-                  </p>
+                  <StepPreOrder
+                    items={sortedPreOrderCatalog}
+                    isLoading={loadingMenu}
+                    preOrderItems={booking.preOrderItems}
+                    onChangePreOrder={(preOrderItems) => updateBooking({ preOrderItems })}
+                  />
                 )}
               </div>
+
+              {submitError && (
+                <p
+                  role="alert"
+                  className="mt-6 rounded-xl bg-burgundy-soft px-4 py-3 text-xs font-semibold text-burgundy"
+                >
+                  {submitError}
+                </p>
+              )}
 
               <div className="mt-8 flex items-center justify-between gap-4 border-t border-hairline pt-6">
                 <button
                   type="button"
-                  disabled={step === 1}
+                  disabled={step === 1 || submitting}
                   onClick={() => setStep((s) => Math.max(1, s - 1))}
                   className="inline-flex items-center gap-2 rounded-full border border-hairline px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-ink transition hover:border-burgundy hover:text-burgundy disabled:cursor-not-allowed disabled:opacity-40"
                 >
@@ -167,7 +253,7 @@ export default function ReservePage() {
                   Back
                 </button>
 
-                {step < 4 && (
+                {step < 4 ? (
                   <button
                     type="button"
                     disabled={!canAdvance()}
@@ -176,6 +262,16 @@ export default function ReservePage() {
                   >
                     Continue
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={submitting}
+                    onClick={handleConfirmBooking}
+                    className="inline-flex items-center gap-2 rounded-full bg-burgundy px-7 py-3 text-xs font-bold uppercase tracking-[0.16em] text-cream shadow-lift transition hover:bg-burgundy-dark disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    <Sparkles className="h-4 w-4" aria-hidden="true" />
+                    {submitting ? 'Confirming Table…' : 'Complete Reservation'}
                   </button>
                 )}
               </div>
@@ -186,6 +282,7 @@ export default function ReservePage() {
             <ReservationSummarySidebar
               booking={booking}
               selectedTable={selectedTable}
+              preOrderCatalog={sortedPreOrderCatalog}
             />
           </div>
         </div>
