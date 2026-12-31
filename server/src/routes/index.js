@@ -1,7 +1,9 @@
 import { Router } from 'express';
 import authRoutes from './auth.routes.js';
 import availabilityRoutes from './availability.routes.js';
+import eventRoutes from './event.routes.js';
 import menuRoutes from './menu.routes.js';
+import newsletterRoutes from './newsletter.routes.js';
 import reservationRoutes from './reservation.routes.js';
 import reviewRoutes from './review.routes.js';
 import tableRoutes from './table.routes.js';
@@ -16,5 +18,7 @@ router.use('/tables', tableRoutes);
 router.use('/menu', menuRoutes);
 router.use('/waitlist', waitlistRoutes);
 router.use('/reviews', reviewRoutes);
+router.use('/events', eventRoutes);
+router.use('/newsletter', newsletterRoutes);
 
 export default router;
