@@ -93,7 +93,7 @@ const resolveSignatureDishes = (items) => {
  * prices. Right: tall rounded table-service photograph.
  */
 export default function SignatureMenu() {
-  const { data } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: [...queryKeys.menu, 'signature'],
     queryFn: fetchSignatureDishes,
     staleTime: 5 * 60_000,
@@ -133,38 +133,50 @@ export default function SignatureMenu() {
         <div className="mt-10 grid gap-10 sm:mt-12 lg:grid-cols-12 lg:items-stretch lg:gap-12 xl:gap-16">
           {/* Dish list */}
           <ol className="divide-y divide-hairline border-y border-hairline lg:col-span-7">
-            {dishes.map((dish, index) => (
-              <li key={dish._id || dish.name} className="group">
-                <article className="flex items-center gap-4 py-5 sm:gap-6 sm:py-6">
-                  <span className="hidden w-7 shrink-0 font-display text-lg text-ink-soft sm:block">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
+            {isLoading && !data
+              ? Array.from({ length: 4 }).map((_, index) => (
+                  <li key={index} className="flex items-center gap-4 py-5 sm:gap-6 sm:py-6" aria-hidden="true">
+                    <span className="hidden h-5 w-7 shrink-0 animate-pulse rounded bg-cream-deep sm:block" />
+                    <div className="h-[68px] w-[68px] shrink-0 animate-pulse rounded-full bg-cream-deep sm:h-20 sm:w-20" />
+                    <div className="flex-1 space-y-2.5">
+                      <div className="h-5 w-44 animate-pulse rounded bg-cream-deep" />
+                      <div className="h-3.5 w-full max-w-sm animate-pulse rounded bg-cream-deep" />
+                    </div>
+                    <div className="h-6 w-12 shrink-0 animate-pulse rounded bg-cream-deep" />
+                  </li>
+                ))
+              : dishes.map((dish, index) => (
+                  <li key={dish._id || dish.name} className="group">
+                    <article className="flex items-center gap-4 py-5 sm:gap-6 sm:py-6">
+                      <span className="hidden w-7 shrink-0 font-display text-lg text-ink-soft sm:block">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
 
-                  <div className="relative h-[68px] w-[68px] shrink-0 overflow-hidden rounded-full bg-cream-deep shadow-card sm:h-20 sm:w-20">
-                    <EditorialImage
-                      src={dish.imageUrl || dishImage(dish.name)}
-                      alt={dish.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
+                      <div className="relative h-[68px] w-[68px] shrink-0 overflow-hidden rounded-full bg-cream-deep shadow-card sm:h-20 sm:w-20">
+                        <EditorialImage
+                          src={dish.imageUrl || dishImage(dish.name)}
+                          alt={dish.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </div>
 
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-xl leading-tight tracking-[0.01em] text-ink transition-colors duration-200 group-hover:text-burgundy sm:text-2xl">
-                      {dish.name}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
-                      {dish.description}
-                    </p>
-                  </div>
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-display text-xl leading-tight tracking-[0.01em] text-ink transition-colors duration-200 group-hover:text-burgundy sm:text-2xl">
+                          {dish.name}
+                        </h3>
+                        <p className="mt-1.5 text-xs leading-relaxed text-ink-muted sm:text-[13px]">
+                          {dish.description}
+                        </p>
+                      </div>
 
-                  <p className="shrink-0 self-start font-display text-xl leading-none text-ink sm:self-center sm:text-2xl">
-                    {priceFormatter.format(dish.price)}
-                  </p>
-                </article>
-              </li>
-            ))}
+                      <p className="shrink-0 self-start font-display text-xl leading-none text-ink sm:self-center sm:text-2xl">
+                        {priceFormatter.format(dish.price)}
+                      </p>
+                    </article>
+                  </li>
+                ))}
           </ol>
 
           {/* Tall table-service photo */}

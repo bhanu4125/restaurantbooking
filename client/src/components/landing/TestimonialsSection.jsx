@@ -87,7 +87,7 @@ function StarRating({ rating = 5, size = 'h-4 w-4' }) {
 export default function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const { data } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: queryKeys.reviews,
     queryFn: fetchReviews,
     staleTime: 2 * 60_000,
@@ -167,7 +167,21 @@ export default function TestimonialsSection() {
             </div>
 
             <div className="mt-5 min-h-[176px] sm:min-h-[168px] lg:min-h-[196px]">
-              <AnimatePresence mode="wait" initial={false}>
+              {isLoading && !data ? (
+                <div className="space-y-4 pt-2" aria-hidden="true">
+                  <div className="h-5 w-full animate-pulse rounded bg-cream-deep" />
+                  <div className="h-5 w-11/12 animate-pulse rounded bg-cream-deep" />
+                  <div className="h-5 w-3/4 animate-pulse rounded bg-cream-deep" />
+                  <div className="mt-6 flex items-center gap-3 pt-2">
+                    <div className="h-11 w-11 animate-pulse rounded-full bg-cream-deep" />
+                    <div className="space-y-1.5">
+                      <div className="h-3.5 w-28 animate-pulse rounded bg-cream-deep" />
+                      <div className="h-2.5 w-20 animate-pulse rounded bg-cream-deep" />
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <AnimatePresence mode="wait" initial={false}>
                 <motion.figure
                   key={activeReview._id || activeReview.guestName}
                   initial={{ opacity: 0, y: 14 }}
@@ -199,6 +213,7 @@ export default function TestimonialsSection() {
                   </figcaption>
                 </motion.figure>
               </AnimatePresence>
+              )}
             </div>
 
             <div className="mt-6 flex items-center justify-between gap-4 border-t border-hairline pt-5">

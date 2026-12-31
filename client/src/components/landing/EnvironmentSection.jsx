@@ -42,7 +42,7 @@ const EASE = [0.22, 1, 0.36, 1];
  * arrow keys) promotes its photograph to the large bento tile and refreshes
  * the editorial highlight; each highlight links into booking for that zone.
  */
-export default function EnvironmentSection() {
+export default function EnvironmentSection({ onReserveZone }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const tabRefs = useRef([]);
   const activeZone = ZONES[activeIndex];
@@ -222,16 +222,30 @@ export default function EnvironmentSection() {
                     <p className="mt-2 max-w-md text-xs leading-relaxed text-cream/80 sm:text-sm">
                       {activeZone.copy}
                     </p>
-                    <Link
-                      to={zoneBookingHref(activeZone)}
-                      className="group mt-4 inline-flex items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-ink transition-colors duration-200 hover:bg-burgundy hover:text-cream"
-                    >
-                      Reserve this room
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </Link>
+                    {onReserveZone ? (
+                      <button
+                        type="button"
+                        onClick={() => onReserveZone(activeZone.name)}
+                        className="group mt-4 inline-flex items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-ink transition-colors duration-200 hover:bg-burgundy hover:text-cream"
+                      >
+                        Reserve this room
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </button>
+                    ) : (
+                      <Link
+                        to={zoneBookingHref(activeZone)}
+                        className="group mt-4 inline-flex items-center gap-2 rounded-full bg-cream px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-ink transition-colors duration-200 hover:bg-burgundy hover:text-cream"
+                      >
+                        Reserve this room
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    )}
                   </motion.div>
                 </AnimatePresence>
               </div>
