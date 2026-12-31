@@ -40,7 +40,7 @@ export default function AdminAnalyticsPage() {
     queryKey: [...queryKeys.analytics, { days }],
     queryFn: async () => {
       const response = await api.get('/admin/analytics', { params: { days } });
-      return response.data?.data ?? null;
+      return response.data?.data?.analytics ?? null;
     },
     staleTime: 60_000,
   });

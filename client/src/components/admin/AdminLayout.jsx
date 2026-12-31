@@ -44,7 +44,7 @@ export default function AdminLayout() {
     queryKey: [...queryKeys.analytics, 'kpi'],
     queryFn: async () => {
       const response = await api.get('/admin/analytics', { params: { days: 7 } });
-      return response.data?.data ?? null;
+      return response.data?.data?.analytics ?? null;
     },
     staleTime: 60_000,
   });
