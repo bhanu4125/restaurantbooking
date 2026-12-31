@@ -1,6 +1,10 @@
 import { motion } from 'framer-motion';
-import { CalendarDays, Clock3, MapPin, Wine } from 'lucide-react';
-import { Link, Route, Routes } from 'react-router-dom';
+import { CalendarDays, Clock3, MapPin, ShieldCheck, UserRound, Wine } from 'lucide-react';
+import { Link, Navigate, Route, Routes } from 'react-router-dom';
+import AdminRoute from './components/routing/AdminRoute.jsx';
+import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
+import { useAuth } from './hooks/useAuth.js';
+import PlaceholderPage from './pages/PlaceholderPage.jsx';
 
 const rooms = [
   {
@@ -26,10 +30,12 @@ const rooms = [
 ];
 
 function HomePage() {
+  const { isAuthenticated, isAdmin, user } = useAuth();
+
   return (
     <div className="min-h-screen bg-cream text-ink">
       <header className="border-b border-hairline bg-cream/90 backdrop-blur">
-        <div className="ambra-shell flex h-20 items-center justify-between">
+        <div className="ambra-shell flex h-20 items-center justify-between gap-4">
           <Link to="/" className="flex items-baseline gap-2.5" aria-label="AMBRA home">
             <span className="font-display text-3xl leading-none tracking-[0.08em] text-burgundy">AMBRA</span>
             <span className="hidden text-[10px] font-bold uppercase tracking-editorial text-ink-muted sm:inline">
@@ -37,13 +43,43 @@ function HomePage() {
             </span>
           </Link>
 
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 rounded-full bg-burgundy px-5 py-2.5 text-xs font-bold uppercase tracking-[0.18em] text-cream transition hover:bg-burgundy-dark"
-          >
-            <CalendarDays className="h-4 w-4" />
-            Reserve
-          </Link>
+          <nav className="flex items-center gap-2 sm:gap-4" aria-label="Primary">
+            {isAuthenticated ? (
+              <>
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted transition hover:text-burgundy sm:inline-flex"
+                  >
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                    Admin
+                  </Link>
+                )}
+                <Link
+                  to="/account"
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted transition hover:text-burgundy"
+                >
+                  <UserRound className="h-4 w-4" aria-hidden="true" />
+                  {user?.name?.split(' ')[0] || 'Account'}
+                </Link>
+              </>
+            ) : (
+              <Link
+                to="/login"
+                className="rounded-full px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted transition hover:text-burgundy"
+              >
+                Sign in
+              </Link>
+            )}
+
+            <Link
+              to="/account"
+              className="inline-flex items-center gap-2 rounded-full bg-burgundy px-5 py-2.5 text-xs font-bold uppercase tracking-[0.18em] text-cream transition hover:bg-burgundy-dark"
+            >
+              <CalendarDays className="h-4 w-4" aria-hidden="true" />
+              Reserve
+            </Link>
+          </nav>
         </div>
       </header>
 
@@ -88,14 +124,14 @@ function HomePage() {
                 className="mt-9 flex flex-wrap items-center gap-4"
               >
                 <Link
-                  to="/"
+                  to="/account"
                   className="inline-flex items-center gap-2 rounded-full bg-burgundy px-7 py-3.5 text-sm font-bold text-cream shadow-lift transition hover:bg-burgundy-dark"
                 >
-                  <CalendarDays className="h-4 w-4" />
+                  <CalendarDays className="h-4 w-4" aria-hidden="true" />
                   Reserve a table
                 </Link>
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted">
-                  <MapPin className="h-4 w-4 text-burgundy" />
+                  <MapPin className="h-4 w-4 text-burgundy" aria-hidden="true" />
                   12 Via del Sole · Open Tuesday to Sunday
                 </span>
               </motion.div>
@@ -108,7 +144,10 @@ function HomePage() {
               transition={{ duration: 0.7, delay: 0.2 }}
               className="relative"
             >
-              <div className="absolute -right-4 -top-4 hidden h-28 w-28 rounded-full border border-gold/50 sm:block" aria-hidden="true" />
+              <div
+                className="absolute -right-4 -top-4 hidden h-28 w-28 rounded-full border border-gold/50 sm:block"
+                aria-hidden="true"
+              />
               <div className="ambra-card overflow-hidden p-3">
                 <div className="flex aspect-[4/5] flex-col justify-between rounded-xl bg-ink p-7 text-cream">
                   <div className="flex items-center justify-between">
@@ -181,6 +220,45 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+
+      <Route
+        path="/login"
+        element={(
+          <PlaceholderPage
+            eyebrow="Members' Entrance"
+            title="Sign in"
+            description="The full sign-in and registration experience arrives with the guest pages in Phase 2. The API endpoints behind it are already live and rate-limited."
+          />
+        )}
+      />
+
+      <Route element={<ProtectedRoute />}>
+        <Route
+          path="/account"
+          element={(
+            <PlaceholderPage
+              eyebrow="Guest Account"
+              title="Your table"
+              description="Profile details, reservation history and pre-orders will live here once the guest pages land in Phase 2."
+            />
+          )}
+        />
+      </Route>
+
+      <Route element={<AdminRoute />}>
+        <Route
+          path="/admin"
+          element={(
+            <PlaceholderPage
+              eyebrow="Admin Atelier"
+              title="Operations"
+              description="Floor plan, reservations, menu and analytics dashboards arrive in Phases 3 and 4."
+            />
+          )}
+        />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

@@ -24,4 +24,15 @@ export default defineConfig({
   preview: {
     port: 4173,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          motion: ['framer-motion'],
+          data: ['@tanstack/react-query', 'axios'],
+        },
+      },
+    },
+  },
 });
