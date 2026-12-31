@@ -163,14 +163,14 @@ export const seedMenuItems = [
     isAvailable: true,
   },
   {
-    name: 'Wild Mushroom Risotto',
-    description: 'Acquerello rice, porcini, black truffle and 36-month aged parmesan.',
+    name: 'Truffle Tagliolini',
+    description: 'Hand-rolled tagliolini, black truffle, parmesan and cultured butter.',
     price: 48,
     category: 'Mains',
-    dietaryTags: ['Vegetarian', 'Gluten-Free'],
-    allergens: ['Dairy'],
-    imageUrl: image('photo-1476224203421-9ac39bcb3327'),
-    isSignature: false,
+    dietaryTags: ['Vegetarian'],
+    allergens: ['Gluten', 'Dairy', 'Eggs'],
+    imageUrl: image('photo-1621996346565-e3dbc646d9a9'),
+    isSignature: true,
     isAvailable: true,
   },
   {
@@ -185,14 +185,14 @@ export const seedMenuItems = [
     isAvailable: true,
   },
   {
-    name: 'Charcoal Chicken Suprême',
-    description: 'Jidori chicken breast, sweet corn velouté, charred leek and tarragon.',
-    price: 54,
+    name: 'Wagyu Tenderloin',
+    description: 'A5 wagyu tenderloin, bone marrow crust, pommes purée and red wine jus.',
+    price: 88,
     category: 'Mains',
     dietaryTags: ['Gluten-Free'],
     allergens: ['Dairy'],
-    imageUrl: image('photo-1551218808-94e220e084d2'),
-    isSignature: false,
+    imageUrl: image('photo-1546833999-b9f581a1996d'),
+    isSignature: true,
     isAvailable: true,
   },
   {
@@ -207,14 +207,14 @@ export const seedMenuItems = [
     isAvailable: true,
   },
   {
-    name: 'Miso-Glazed Black Bass',
+    name: 'Seared Sea Bass',
     description: 'Chilean sea bass, white miso glaze, charred broccolini and ginger sesame.',
     price: 64,
     category: 'Mains',
     dietaryTags: ['Dairy-Free'],
     allergens: ['Fish', 'Soy', 'Sesame'],
     imageUrl: image('photo-1519708227418-c8fd9a32b7a2'),
-    isSignature: false,
+    isSignature: true,
     isAvailable: true,
   },
   {
@@ -330,14 +330,14 @@ export const seedMenuItems = [
     isAvailable: true,
   },
   {
-    name: 'White Peach Galette',
-    description: 'Warm peach and frangipane tart with honey-thyme ice cream.',
+    name: 'Golden Soufflé',
+    description: 'Warm vanilla-bean soufflé, honey-thyme ice cream and caramelized peach.',
     price: 23,
     category: 'Desserts',
     dietaryTags: ['Vegetarian'],
-    allergens: ['Gluten', 'Dairy', 'Eggs', 'Nuts'],
+    allergens: ['Dairy', 'Eggs'],
     imageUrl: image('photo-1565958011703-44f9829ba187'),
-    isSignature: false,
+    isSignature: true,
     isAvailable: true,
   },
 
@@ -452,4 +452,15 @@ export const seedMenuItems = [
     isSignature: false,
     isAvailable: true,
   },
+];
+
+/**
+ * Dish names retired when the signature preview was curated. The seed removes
+ * any stale documents carrying these names so re-running stays idempotent.
+ */
+export const retiredMenuItems = [
+  'Wild Mushroom Risotto',
+  'Charcoal Chicken Suprême',
+  'Miso-Glazed Black Bass',
+  'White Peach Galette',
 ];

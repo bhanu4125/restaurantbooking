@@ -42,6 +42,34 @@ export const media = {
       alt: 'Friends sharing a long, candlelit dinner at AMBRA',
     },
   },
+  signature: {
+    tableService: {
+      src: unsplash('photo-1559339352-11d035aa65de', 1200),
+      alt: 'A waiter setting a candlelit table during evening service at AMBRA',
+    },
+    dishes: [
+      {
+        name: 'Truffle Tagliolini',
+        src: unsplash('photo-1621996346565-e3dbc646d9a9', 240),
+        alt: 'Hand-rolled truffle tagliolini finished with parmesan',
+      },
+      {
+        name: 'Wagyu Tenderloin',
+        src: unsplash('photo-1546833999-b9f581a1996d', 240),
+        alt: 'Seared wagyu tenderloin with red wine jus',
+      },
+      {
+        name: 'Seared Sea Bass',
+        src: unsplash('photo-1519708227418-c8fd9a32b7a2', 240),
+        alt: 'Seared sea bass with charred broccolini',
+      },
+      {
+        name: 'Golden Soufflé',
+        src: unsplash('photo-1565958011703-44f9829ba187', 240),
+        alt: 'Golden vanilla soufflé dusted with sugar',
+      },
+    ],
+  },
 };
 
 export default media;

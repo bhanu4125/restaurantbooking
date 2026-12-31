@@ -2,6 +2,7 @@ import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import HeroMedia from './components/landing/HeroMedia.jsx';
 import HeroTop from './components/landing/HeroTop.jsx';
 import Navbar from './components/landing/Navbar.jsx';
+import SignatureMenu from './components/landing/SignatureMenu.jsx';
 import StorySocialProof from './components/landing/StorySocialProof.jsx';
 import StoryStatement from './components/landing/StoryStatement.jsx';
 import AdminRoute from './components/routing/AdminRoute.jsx';
@@ -56,6 +57,9 @@ function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* Signature menu preview — live from /api/menu?signature=true */}
+        <SignatureMenu />
 
         {/* Rooms */}
         <section className="border-t border-hairline bg-cream-deep/55">
