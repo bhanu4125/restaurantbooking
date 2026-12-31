@@ -1,5 +1,6 @@
 import { ArrowUpRight, CalendarDays } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import EditorialImage from '../ui/EditorialImage.jsx';
 import { media } from '../../data/media.js';
 
 const CARD_CLASSES =
@@ -36,7 +37,7 @@ export default function HeroMedia({ onReserve }) {
       <div className="ambra-shell pb-16 sm:pb-20 lg:pb-24">
         <div className="relative">
           <div className="relative h-[52vh] min-h-[320px] w-full overflow-hidden rounded-[1.75rem] sm:h-[58vh] sm:min-h-[420px] sm:rounded-[2.5rem] lg:h-[62vh] lg:max-h-[640px]">
-            <img
+            <EditorialImage
               src={media.hero.diningRoom.src}
               alt={media.hero.diningRoom.alt}
               className="h-full w-full object-cover"

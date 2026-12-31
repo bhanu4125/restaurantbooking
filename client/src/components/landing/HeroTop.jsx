@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import EditorialImage from '../ui/EditorialImage.jsx';
 import { media } from '../../data/media.js';
 
 /**
@@ -54,7 +55,7 @@ export default function HeroTop({ onReserve }) {
             <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4">
               <span>Bite</span>
               <span className="relative inline-flex h-[0.64em] w-[1.62em] shrink-0 overflow-hidden rounded-full border-[0.065em] border-cream shadow-card ring-1 ring-ink/10">
-                <img
+                <EditorialImage
                   src={media.hero.pill.src}
                   alt={media.hero.pill.alt}
                   className="h-full w-full object-cover"

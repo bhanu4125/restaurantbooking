@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import EditorialImage from '../ui/EditorialImage.jsx';
 import { media } from '../../data/media.js';
 
 const OCCASIONS = [
@@ -134,7 +135,7 @@ export default function OccasionsCarousel() {
               aria-label={`${occasion.label} — view dishes`}
               className="group relative aspect-square w-[74vw] max-w-[272px] shrink-0 snap-start overflow-hidden rounded-[1.75rem] bg-ink shadow-card sm:w-[280px] sm:max-w-none sm:rounded-[2rem] lg:w-[304px]"
             >
-              <img
+              <EditorialImage
                 src={occasion.image.src}
                 alt={occasion.image.alt}
                 loading="lazy"

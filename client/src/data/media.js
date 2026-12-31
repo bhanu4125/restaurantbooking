@@ -7,6 +7,34 @@
 const unsplash = (slug, width, quality = 80) =>
   `https://images.unsplash.com/${slug}?auto=format&fit=crop&w=${width}&q=${quality}`;
 
+/**
+ * Warm cream/burgundy SVG fallback used when an external photograph fails to load
+ * (e.g. offline mode or blocked CDN) so no broken-image icon ever appears.
+ */
+export const FALLBACK_IMAGE_URI =
+  'data:image/svg+xml;charset=UTF-8,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F2EDE5"/>
+          <stop offset="100%" stop-color="#E5DFD5"/>
+        </linearGradient>
+      </defs>
+      <rect width="800" height="600" fill="url(#g)"/>
+      <circle cx="400" cy="275" r="56" fill="none" stroke="#7A1C1C" stroke-width="2" opacity="0.35"/>
+      <text x="400" y="286" text-anchor="middle" font-family="Georgia, serif" font-size="28" letter-spacing="8" fill="#7A1C1C" opacity="0.75">AMBRA</text>
+      <text x="400" y="360" text-anchor="middle" font-family="sans-serif" font-size="11" letter-spacing="4" fill="#6B645D" opacity="0.8">RISTORANTE · FIRENZE</text>
+    </svg>`,
+  );
+
+export const handleImageError = (event) => {
+  const img = event?.currentTarget;
+  if (!img || img.dataset.fallbackApplied === 'true') return;
+  img.dataset.fallbackApplied = 'true';
+  img.src = FALLBACK_IMAGE_URI;
+};
+
 export const media = {
   hero: {
     pill: {

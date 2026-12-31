@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import api from '../../services/api.js';
 import { queryKeys } from '../../services/queryKeys.js';
+import EditorialImage from '../ui/EditorialImage.jsx';
 import { media } from '../../data/media.js';
 
 const PRIORITY_DISHES = [
@@ -140,7 +141,7 @@ export default function SignatureMenu() {
                   </span>
 
                   <div className="relative h-[68px] w-[68px] shrink-0 overflow-hidden rounded-full bg-cream-deep shadow-card sm:h-20 sm:w-20">
-                    <img
+                    <EditorialImage
                       src={dish.imageUrl || dishImage(dish.name)}
                       alt={dish.name}
                       loading="lazy"
@@ -169,7 +170,7 @@ export default function SignatureMenu() {
           {/* Tall table-service photo */}
           <div className="relative lg:col-span-5">
             <div className="relative h-[380px] overflow-hidden rounded-[1.75rem] shadow-card sm:h-[480px] sm:rounded-[2.25rem] lg:h-full lg:min-h-[560px]">
-              <img
+              <EditorialImage
                 src={media.signature.tableService.src}
                 alt={media.signature.tableService.alt}
                 loading="lazy"
