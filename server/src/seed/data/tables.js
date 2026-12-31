@@ -1,0 +1,158 @@
+/**
+ * 16 tables across the four AMBRA dining zones.
+ * Coordinates live on a 0–100 percentage grid (x → right, y → down)
+ * and drive the host floor-plan view.
+ */
+export const seedTables = [
+  // ── Intimate Dining ──────────────────────────────────────────
+  {
+    tableNumber: 'T-01',
+    zone: 'Intimate Dining',
+    capacity: 2,
+    shape: 'round',
+    x: 16,
+    y: 22,
+    description: 'Candlelit corner banquette for two.',
+  },
+  {
+    tableNumber: 'T-02',
+    zone: 'Intimate Dining',
+    capacity: 2,
+    shape: 'round',
+    x: 28,
+    y: 18,
+    description: 'Window-side table framed by sheer linen drapes.',
+  },
+  {
+    tableNumber: 'T-03',
+    zone: 'Intimate Dining',
+    capacity: 4,
+    shape: 'square',
+    x: 20,
+    y: 42,
+    description: 'Deep velvet booth for an intimate four.',
+  },
+  {
+    tableNumber: 'T-04',
+    zone: 'Intimate Dining',
+    capacity: 4,
+    shape: 'square',
+    x: 34,
+    y: 38,
+    description: 'Sculpted marble table beside the wine wall.',
+  },
+
+  // ── Private Events ───────────────────────────────────────────
+  {
+    tableNumber: 'T-05',
+    zone: 'Private Events',
+    capacity: 8,
+    shape: 'rectangle',
+    x: 68,
+    y: 20,
+    description: 'Long walnut table beneath the brass chandelier.',
+  },
+  {
+    tableNumber: 'T-06',
+    zone: 'Private Events',
+    capacity: 10,
+    shape: 'rectangle',
+    x: 84,
+    y: 26,
+    description: 'Grand banquet table for milestone evenings.',
+  },
+  {
+    tableNumber: 'T-07',
+    zone: 'Private Events',
+    capacity: 12,
+    shape: 'rectangle',
+    x: 76,
+    y: 44,
+    description: 'Private dining room centrepiece with garden outlook.',
+  },
+  {
+    tableNumber: 'T-08',
+    zone: 'Private Events',
+    capacity: 6,
+    shape: 'round',
+    x: 60,
+    y: 42,
+    description: 'Round table for smaller private gatherings.',
+  },
+
+  // ── Curated Wine Cellar ──────────────────────────────────────
+  {
+    tableNumber: 'T-09',
+    zone: 'Curated Wine Cellar',
+    capacity: 2,
+    shape: 'round',
+    x: 14,
+    y: 70,
+    description: 'Table for two wrapped in oak and candlelight.',
+  },
+  {
+    tableNumber: 'T-10',
+    zone: 'Curated Wine Cellar',
+    capacity: 4,
+    shape: 'square',
+    x: 26,
+    y: 78,
+    description: "Chef's cellar table beside the reserve racks.",
+  },
+  {
+    tableNumber: 'T-11',
+    zone: 'Curated Wine Cellar',
+    capacity: 6,
+    shape: 'rectangle',
+    x: 42,
+    y: 70,
+    description: 'Tasting table for six with sommelier service.',
+  },
+  {
+    tableNumber: 'T-12',
+    zone: 'Curated Wine Cellar',
+    capacity: 4,
+    shape: 'square',
+    x: 12,
+    y: 88,
+    description: 'Quiet alcove beneath the vintage Bordeaux collection.',
+  },
+
+  // ── Seasonal Outdoor Terrace ─────────────────────────────────
+  {
+    tableNumber: 'T-13',
+    zone: 'Seasonal Outdoor Terrace',
+    capacity: 2,
+    shape: 'round',
+    x: 60,
+    y: 66,
+    description: 'Terrace-edge table under the olive trees.',
+  },
+  {
+    tableNumber: 'T-14',
+    zone: 'Seasonal Outdoor Terrace',
+    capacity: 4,
+    shape: 'square',
+    x: 72,
+    y: 74,
+    description: 'Sun-dappled table overlooking the herb garden.',
+  },
+  {
+    tableNumber: 'T-15',
+    zone: 'Seasonal Outdoor Terrace',
+    capacity: 6,
+    shape: 'rectangle',
+    x: 86,
+    y: 64,
+    description: 'Long terrace table beneath a retractable awning.',
+  },
+  {
+    tableNumber: 'T-16',
+    zone: 'Seasonal Outdoor Terrace',
+    capacity: 4,
+    shape: 'square',
+    x: 56,
+    y: 86,
+    description: 'Firepit-side table for cool evenings.',
+  },
+];
