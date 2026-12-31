@@ -1,18 +1,19 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, ShieldCheck, UserRound } from 'lucide-react';
+import { CalendarDays, Menu, ShieldCheck, UserRound } from 'lucide-react';
 import Drawer from '../ui/Drawer.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
+import { useQuickReserve } from '../../hooks/useQuickReserve.js';
 import { cn } from '../../utils/cn.js';
 
 const LEFT_LINKS = [
   { label: 'Menu', to: '/menu' },
-  { label: 'Our Story', to: '/#our-story' },
+  { label: 'Our Story', to: '/story' },
 ];
 
 const RIGHT_LINKS = [
-  { label: 'Gallery', to: '/#gallery' },
-  { label: 'Contact', to: '/#contact' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 const NAV_LINK_CLASSES =
@@ -29,6 +30,7 @@ const SUBTLE_LINK_CLASSES =
  */
 export default function Navbar({ className }) {
   const { isAuthenticated, isAdmin, user } = useAuth();
+  const { openQuickReserve } = useQuickReserve();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const closeDrawer = () => setDrawerOpen(false);
@@ -88,6 +90,14 @@ export default function Navbar({ className }) {
             <span className="hidden h-4 w-px bg-hairline md:block" aria-hidden="true" />
 
             <div className="hidden items-center gap-1.5 md:flex">
+              <button
+                type="button"
+                onClick={() => openQuickReserve()}
+                className="inline-flex items-center gap-1.5 rounded-full bg-burgundy px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-cream transition hover:bg-burgundy-dark"
+              >
+                <CalendarDays className="h-3 w-3" aria-hidden="true" />
+                Reserve
+              </button>
               {isAuthenticated ? (
                 <>
                   <Link to="/account" className={SUBTLE_LINK_CLASSES}>
@@ -148,6 +158,17 @@ export default function Navbar({ className }) {
         </nav>
 
         <div className="mt-8 space-y-2">
+          <button
+            type="button"
+            onClick={() => {
+              closeDrawer();
+              openQuickReserve();
+            }}
+            className="mb-3 flex w-full items-center justify-center gap-2 rounded-full bg-burgundy px-4 py-3 text-xs font-bold uppercase tracking-[0.16em] text-cream transition hover:bg-burgundy-dark"
+          >
+            <CalendarDays className="h-4 w-4" aria-hidden="true" />
+            Quick Reserve
+          </button>
           <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-ink-soft">Your table</p>
           {isAuthenticated ? (
             <>
