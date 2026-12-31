@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Expand } from 'lucide-react';
 import Footer from '../components/landing/Footer.jsx';
 import Navbar from '../components/landing/Navbar.jsx';
@@ -104,10 +104,28 @@ export default function GalleryPage() {
 
   const activePhoto = lightboxIndex !== null ? visibleItems[lightboxIndex] : null;
 
-  const stepLightbox = (delta) => {
-    if (lightboxIndex === null || visibleItems.length === 0) return;
-    setLightboxIndex((lightboxIndex + delta + visibleItems.length) % visibleItems.length);
-  };
+  const stepLightbox = useCallback(
+    (delta) => {
+      if (lightboxIndex === null || visibleItems.length === 0) return;
+      setLightboxIndex((lightboxIndex + delta + visibleItems.length) % visibleItems.length);
+    },
+    [lightboxIndex, visibleItems.length],
+  );
+
+  useEffect(() => {
+    if (lightboxIndex === null) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stepLightbox(-1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepLightbox(1);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIndex, stepLightbox]);
 
   return (
     <div className="min-h-screen bg-cream text-ink">

@@ -125,7 +125,16 @@ export default function OccasionsCarousel() {
           role="group"
           aria-label="Menu categories carousel"
           tabIndex={0}
-          className="no-scrollbar -mx-5 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:-mx-8 sm:gap-5 sm:px-8 lg:mx-0 lg:px-0"
+          onKeyDown={(event) => {
+            if (event.key === 'ArrowLeft') {
+              event.preventDefault();
+              scrollByCard(-1);
+            } else if (event.key === 'ArrowRight') {
+              event.preventDefault();
+              scrollByCard(1);
+            }
+          }}
+          className="no-scrollbar -mx-5 mt-9 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 outline-none sm:-mx-8 sm:gap-5 sm:px-8 lg:mx-0 lg:px-0"
         >
           {OCCASIONS.map((occasion) => (
             <Link
