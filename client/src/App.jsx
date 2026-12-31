@@ -7,6 +7,7 @@ import OccasionsCarousel from './components/landing/OccasionsCarousel.jsx';
 import SignatureMenu from './components/landing/SignatureMenu.jsx';
 import StorySocialProof from './components/landing/StorySocialProof.jsx';
 import StoryStatement from './components/landing/StoryStatement.jsx';
+import TestimonialsSection from './components/landing/TestimonialsSection.jsx';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
@@ -46,6 +47,9 @@ function HomePage() {
 
         {/* Category carousel → filtered /menu */}
         <OccasionsCarousel />
+
+        {/* Guest testimonials — live from /api/reviews */}
+        <TestimonialsSection />
       </main>
 
       <footer className="border-t border-hairline">

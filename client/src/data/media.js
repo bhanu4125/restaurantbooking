@@ -114,6 +114,12 @@ export const media = {
       },
     },
   },
+  testimonials: {
+    dining: {
+      src: unsplash('photo-1550966871-3ed3cdb5ed0c', 2000),
+      alt: 'Guests sharing a candlelit dinner in the AMBRA dining room',
+    },
+  },
 };
 
 export default media;
