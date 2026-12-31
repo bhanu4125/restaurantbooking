@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import EnvironmentSection from '../components/landing/EnvironmentSection.jsx';
 import Footer from '../components/landing/Footer.jsx';
 import HeroMedia from '../components/landing/HeroMedia.jsx';
@@ -17,8 +18,17 @@ import EditorialReveal from '../components/ui/EditorialReveal.jsx';
  * hydration, scroll reveals, and the QuickBookDrawer reservation flow.
  */
 export default function HomePage() {
+  const { hash } = useLocation();
   const [quickBookOpen, setQuickBookOpen] = useState(false);
   const [quickBookZone, setQuickBookZone] = useState('All Rooms');
+
+  useEffect(() => {
+    if (!hash) return;
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [hash]);
 
   const openQuickBook = (zoneName = 'All Rooms') => {
     setQuickBookZone(typeof zoneName === 'string' ? zoneName : 'All Rooms');
@@ -41,7 +51,7 @@ export default function HomePage() {
         </EditorialReveal>
 
         {/* Story — social proof + metrics statement */}
-        <section id="our-story" className="bg-cream pb-16 pt-2 sm:pb-20 lg:pb-24">
+        <section id="our-story" className="scroll-mt-20 bg-cream pb-16 pt-2 sm:pb-20 lg:pb-24">
           <div className="ambra-shell">
             <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-20">
               <EditorialReveal distance={22}>

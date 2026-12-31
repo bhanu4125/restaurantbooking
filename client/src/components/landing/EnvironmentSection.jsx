@@ -74,7 +74,7 @@ export default function EnvironmentSection({ onReserveZone }) {
   };
 
   return (
-    <section id="gallery" className="border-t border-hairline bg-cream-deep/55">
+    <section id="gallery" className="scroll-mt-20 border-t border-hairline bg-cream-deep/55">
       <div className="ambra-shell py-16 sm:py-20 lg:py-24">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-12">
           <div>
