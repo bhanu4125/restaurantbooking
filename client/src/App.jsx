@@ -1,6 +1,7 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
+import ErrorBoundary from './components/ui/ErrorBoundary.jsx';
 import { QuickReserveProvider } from './context/QuickReserveContext.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
 import AccountPage from './pages/AccountPage.jsx';
@@ -12,6 +13,7 @@ import HomePage from './pages/HomePage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import ManageBookingPage from './pages/ManageBookingPage.jsx';
 import MenuPage from './pages/MenuPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import ReservePage from './pages/ReservePage.jsx';
@@ -23,8 +25,9 @@ export default function App() {
   useRealtimeTables();
 
   return (
-    <QuickReserveProvider>
-      <Routes>
+    <ErrorBoundary>
+      <QuickReserveProvider>
+        <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/menu" element={<MenuPage />} />
       <Route path="/story" element={<StoryPage />} />
@@ -57,8 +60,9 @@ export default function App() {
 
       <Route path="/styleguide" element={<StyleguidePage />} />
 
-      <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </QuickReserveProvider>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </QuickReserveProvider>
+    </ErrorBoundary>
   );
 }
