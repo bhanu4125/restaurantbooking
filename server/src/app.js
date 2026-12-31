@@ -2,6 +2,7 @@ import express from 'express';
 import { env } from './config/env.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { requestLogger } from './middleware/requestLogger.js';
+import { sanitizeRequest } from './middleware/sanitize.js';
 import { apiLimiter, cookieMiddleware, corsMiddleware, securityHeaders } from './middleware/security.js';
 import apiRouter from './routes/index.js';
 
@@ -18,6 +19,7 @@ app.use(cookieMiddleware());
 app.use(requestLogger());
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
+app.use(sanitizeRequest());
 
 // Broad API rate limit.
 app.use('/api', apiLimiter);
