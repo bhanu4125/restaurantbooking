@@ -1,10 +1,12 @@
-import { Route, Routes } from 'react-router-dom';
+import { useCallback } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
 import RouteMetaManager from './components/routing/RouteMetaManager.jsx';
 import ErrorBoundary from './components/ui/ErrorBoundary.jsx';
 import { QuickReserveProvider } from './context/QuickReserveContext.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
+import { useToast } from './hooks/useToast.js';
 import AccountPage from './pages/AccountPage.jsx';
 import BookingConfirmationPage from './pages/BookingConfirmationPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
@@ -22,8 +24,38 @@ import StoryPage from './pages/StoryPage.jsx';
 import StyleguidePage from './pages/StyleguidePage.jsx';
 
 export default function App() {
-  // Bridge Socket.IO broadcasts (table / reservation / waitlist) into TanStack Query.
-  useRealtimeTables();
+  const { toast } = useToast();
+  const { pathname } = useLocation();
+
+  const handleRealtimeEvent = useCallback(
+    (eventName, payload) => {
+      if (pathname === '/reserve' && eventName === 'reservation:created') {
+        toast({
+          variant: 'warning',
+          title: 'Floor plan updated',
+          description: 'A table was just reserved — live availability has refreshed.',
+        });
+      } else if (pathname === '/reserve' && eventName === 'table:updated') {
+        toast({
+          variant: 'info',
+          title: 'Table status updated',
+          description: payload?.tableNumber
+            ? `Table ${payload.tableNumber} status is now ${payload.status}.`
+            : 'Floor plan availability refreshed.',
+        });
+      } else if (eventName === 'waitlist:updated' && payload?.status === 'notified') {
+        toast({
+          variant: 'info',
+          title: 'Waitlist opening',
+          description: 'A waitlisted party was just notified of an open table.',
+        });
+      }
+    },
+    [pathname, toast],
+  );
+
+  // Bridge Socket.IO broadcasts (table / reservation / waitlist) into TanStack Query & toasts.
+  useRealtimeTables({ onEvent: handleRealtimeEvent });
 
   return (
     <ErrorBoundary>
