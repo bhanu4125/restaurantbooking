@@ -1,6 +1,7 @@
 import { Route, Routes } from 'react-router-dom';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
+import RouteMetaManager from './components/routing/RouteMetaManager.jsx';
 import ErrorBoundary from './components/ui/ErrorBoundary.jsx';
 import { QuickReserveProvider } from './context/QuickReserveContext.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
@@ -27,6 +28,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <QuickReserveProvider>
+        <RouteMetaManager />
         <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/menu" element={<MenuPage />} />
