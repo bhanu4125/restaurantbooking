@@ -3,6 +3,7 @@ import { env } from './config/env.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { requestLogger } from './middleware/requestLogger.js';
 import { apiLimiter, cookieMiddleware, corsMiddleware, securityHeaders } from './middleware/security.js';
+import apiRouter from './routes/index.js';
 
 const app = express();
 
@@ -29,6 +30,9 @@ app.get('/api/health', (_req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// Feature routes.
+app.use('/api', apiRouter);
 
 // 404 for unmatched routes, then the single global error handler.
 app.use(notFound);

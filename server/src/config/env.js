@@ -22,7 +22,7 @@ if (nodeEnv === 'production' && !process.env.JWT_SECRET) {
 
 export const env = Object.freeze({
   nodeEnv,
-  port: toInt(process.env.PORT, 5000),
+  port: toInt(process.env.PORT, 5100),
   mongoUri: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/ambra',
   jwtSecret: process.env.JWT_SECRET || 'ambra-local-development-secret-change-me',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
