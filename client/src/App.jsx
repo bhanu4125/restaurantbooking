@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
+import AccountPage from './pages/AccountPage.jsx';
 import BookingConfirmationPage from './pages/BookingConfirmationPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
@@ -36,16 +37,7 @@ export default function App() {
       <Route path="/register" element={<RegisterPage />} />
 
       <Route element={<ProtectedRoute />}>
-        <Route
-          path="/account"
-          element={(
-            <PlaceholderPage
-              eyebrow="Guest Account"
-              title="Your table"
-              description="Profile details, reservation history and pre-orders will live here once the guest pages land in Phase 2."
-            />
-          )}
-        />
+        <Route path="/account" element={<AccountPage />} />
       </Route>
 
       <Route element={<AdminRoute />}>
