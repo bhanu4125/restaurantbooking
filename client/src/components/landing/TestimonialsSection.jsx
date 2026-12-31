@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { BadgeCheck, ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import api from '../../services/api.js';
 import { queryKeys } from '../../services/queryKeys.js';
+import EditorialImage from '../ui/EditorialImage.jsx';
 import { media } from '../../data/media.js';
 
 const STAR_INDEXES = Array.from({ length: 5 });
@@ -132,7 +133,7 @@ export default function TestimonialsSection() {
         <div className="relative mt-10 sm:mt-12">
           {/* Full-bleed rounded dining photograph */}
           <div className="relative h-[420px] w-full overflow-hidden rounded-[1.75rem] shadow-card sm:h-[520px] sm:rounded-[2.5rem] lg:h-[620px]">
-            <img
+            <EditorialImage
               src={media.testimonials.dining.src}
               alt={media.testimonials.dining.alt}
               loading="lazy"

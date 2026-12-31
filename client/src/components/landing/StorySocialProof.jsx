@@ -1,4 +1,5 @@
 import { Star } from 'lucide-react';
+import EditorialImage from '../ui/EditorialImage.jsx';
 import { media } from '../../data/media.js';
 
 const STARS = Array.from({ length: 5 });
@@ -14,7 +15,7 @@ export default function StorySocialProof() {
         <div className="flex items-center gap-3">
           <div className="flex -space-x-3">
             {media.story.avatars.map((avatar) => (
-              <img
+              <EditorialImage
                 key={avatar.src}
                 src={avatar.src}
                 alt={avatar.alt}
@@ -49,7 +50,7 @@ export default function StorySocialProof() {
       </div>
 
       <div className="relative overflow-hidden rounded-[1.75rem] shadow-card sm:rounded-[2.25rem]">
-        <img
+        <EditorialImage
           src={media.story.dining.src}
           alt={media.story.dining.alt}
           loading="lazy"
