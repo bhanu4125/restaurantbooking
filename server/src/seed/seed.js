@@ -9,7 +9,7 @@ import Review from '../models/Review.js';
 import Table from '../models/Table.js';
 import User from '../models/User.js';
 import Waitlist from '../models/Waitlist.js';
-import { seedMenuItems } from './data/menuItems.js';
+import { retiredMenuItems, seedMenuItems } from './data/menuItems.js';
 import { seedReservations } from './data/reservations.js';
 import { seedReviews } from './data/reviews.js';
 import { seedTables } from './data/tables.js';
@@ -168,6 +168,12 @@ export async function seedDatabase() {
   for (const item of seedMenuItems) {
     const doc = await upsertByFilter(MenuItem, { name: item.name }, item, menuCounters);
     menuItems.push(doc);
+  }
+
+  // Remove retired dish names left behind by earlier seed runs.
+  const retiredResult = await MenuItem.deleteMany({ name: { $in: retiredMenuItems } });
+  if (retiredResult.deletedCount) {
+    console.log(`  Removed ${retiredResult.deletedCount} retired menu item(s)`);
   }
 
   const menuByName = new Map(menuItems.map((item) => [item.name, item]));
