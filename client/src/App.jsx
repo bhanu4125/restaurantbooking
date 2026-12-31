@@ -5,6 +5,7 @@ import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
 import { useAuth } from './hooks/useAuth.js';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
+import StyleguidePage from './pages/StyleguidePage.jsx';
 
 const rooms = [
   {
@@ -257,6 +258,8 @@ export default function App() {
           )}
         />
       </Route>
+
+      <Route path="/styleguide" element={<StyleguidePage />} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
