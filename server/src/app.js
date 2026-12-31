@@ -1,11 +1,24 @@
 import express from 'express';
 import { env } from './config/env.js';
+import { requestLogger } from './middleware/requestLogger.js';
+import { apiLimiter, cookieMiddleware, corsMiddleware, securityHeaders } from './middleware/security.js';
 
 const app = express();
 
+// Behind a reverse proxy (Render, Railway, Nginx) so rate limiting sees real client IPs.
+app.set('trust proxy', 1);
 app.disable('x-powered-by');
+
+// Security & parsing middleware — order matters.
+app.use(securityHeaders());
+app.use(corsMiddleware());
+app.use(cookieMiddleware());
+app.use(requestLogger());
 app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true, limit: '10kb' }));
+
+// Broad API rate limit.
+app.use('/api', apiLimiter);
 
 app.get('/api/health', (_req, res) => {
   res.status(200).json({
