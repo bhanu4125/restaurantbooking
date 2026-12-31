@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Check, Info, Users } from 'lucide-react';
+import { Check, Info, LayoutGrid, List, Users } from 'lucide-react';
 import api from '../../services/api.js';
 import { queryKeys } from '../../services/queryKeys.js';
 import { cn } from '../../utils/cn.js';
@@ -26,6 +26,7 @@ const SHAPE_CLASSES = {
  */
 export default function StepFloorPlan({ booking, onSelectTable }) {
   const [hoveredTableId, setHoveredTableId] = useState(null);
+  const [viewMode, setViewMode] = useState('map');
 
   const { data: tables = [], isLoading: loadingTables } = useQuery({
     queryKey: queryKeys.tables,
@@ -87,17 +88,97 @@ export default function StepFloorPlan({ booking, onSelectTable }) {
           </span>
         </div>
 
-        <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-burgundy">
-          Live Floor Plan &middot; {booking.timeSlotLabel || booking.timeSlot}
-        </span>
+        <div className="flex items-center gap-3">
+          <span className="hidden text-[11px] font-bold uppercase tracking-[0.16em] text-burgundy sm:inline">
+            Live Floor Plan &middot; {booking.timeSlotLabel || booking.timeSlot}
+          </span>
+          <div
+            className="inline-flex rounded-full border border-hairline bg-cream-light p-0.5"
+            role="group"
+            aria-label="Floor plan view mode"
+          >
+            <button
+              type="button"
+              onClick={() => setViewMode('map')}
+              aria-pressed={viewMode === 'map'}
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] transition',
+                viewMode === 'map' ? 'bg-burgundy text-cream' : 'text-ink-muted hover:text-ink',
+              )}
+            >
+              <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+              Map
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode('list')}
+              aria-pressed={viewMode === 'list'}
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] transition',
+                viewMode === 'list' ? 'bg-burgundy text-cream' : 'text-ink-muted hover:text-ink',
+              )}
+            >
+              <List className="h-3.5 w-3.5" aria-hidden="true" />
+              List
+            </button>
+          </div>
+        </div>
       </div>
 
       {isLoading ? (
         <div className="h-[420px] animate-pulse rounded-[1.75rem] bg-cream-deep" />
+      ) : viewMode === 'list' ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {tables.map((table) => {
+            const id = String(table._id);
+            const isSelected = String(booking.tableId) === id;
+            const matchesZone =
+              booking.zone === 'All Rooms' || table.zone === booking.zone;
+            const isAvailable =
+              matchesZone &&
+              table.capacity >= booking.partySize &&
+              availableIds.has(id);
+
+            return (
+              <button
+                key={id}
+                type="button"
+                disabled={!isAvailable}
+                onClick={() => onSelectTable(table)}
+                aria-pressed={isSelected}
+                className={cn(
+                  'flex items-center justify-between gap-3 rounded-2xl border p-4 text-left transition',
+                  isSelected
+                    ? 'border-burgundy bg-burgundy text-cream shadow-card'
+                    : isAvailable
+                      ? 'border-hairline bg-white hover:border-burgundy'
+                      : 'cursor-not-allowed border-hairline bg-cream-deep/60 opacity-55',
+                )}
+              >
+                <div>
+                  <p className="font-display text-xl">{table.tableNumber}</p>
+                  <p className={cn('text-xs', isSelected ? 'text-cream/85' : 'text-ink-muted')}>
+                    {table.zone} &middot; {table.shape}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold">
+                    <Users className="h-3.5 w-3.5" aria-hidden="true" />
+                    {table.capacity}
+                  </span>
+                  <span className="mt-1 block text-[10px] font-bold uppercase tracking-[0.14em]">
+                    {isSelected ? 'Selected' : isAvailable ? 'Available' : 'Unavailable'}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
       ) : (
         <div className="relative overflow-hidden rounded-[1.75rem] border border-hairline bg-cream-light shadow-card">
-          {/* Architectural SVG backdrop */}
-          <div className="relative aspect-[16/11] min-h-[380px] w-full">
+          {/* Scrollable touch-friendly SVG backdrop for narrow screens */}
+          <div className="overflow-x-auto touch-pan-x touch-pan-y">
+            <div className="relative aspect-[16/11] min-h-[380px] min-w-[600px] w-full sm:min-w-0">
             <svg
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
@@ -186,6 +267,7 @@ export default function StepFloorPlan({ booking, onSelectTable }) {
                 </button>
               );
             })}
+            </div>
           </div>
 
           {/* Hover / Focus Tooltip Bar */}
