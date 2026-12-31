@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CalendarDays, LogOut, Save, UserRound } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import MyReservationsTab from '../components/account/MyReservationsTab.jsx';
 import Footer from '../components/landing/Footer.jsx';
 import Navbar from '../components/landing/Navbar.jsx';
 import Badge from '../components/ui/Badge.jsx';
@@ -132,11 +133,7 @@ export default function AccountPage() {
 
         <div className="mt-8">
           {activeTab === 'reservations' ? (
-            <div className="ambra-card p-8 text-center">
-              <p className="text-sm text-ink-muted">
-                Your upcoming and past AMBRA reservations will appear here.
-              </p>
-            </div>
+            <MyReservationsTab />
           ) : (
             <form onSubmit={handleSaveProfile} className="ambra-card max-w-2xl space-y-6 p-6 sm:p-8">
               <div>
