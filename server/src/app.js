@@ -1,5 +1,6 @@
 import express from 'express';
 import { env } from './config/env.js';
+import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { requestLogger } from './middleware/requestLogger.js';
 import { apiLimiter, cookieMiddleware, corsMiddleware, securityHeaders } from './middleware/security.js';
 
@@ -28,5 +29,9 @@ app.get('/api/health', (_req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
+
+// 404 for unmatched routes, then the single global error handler.
+app.use(notFound);
+app.use(errorHandler);
 
 export default app;
