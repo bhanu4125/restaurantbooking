@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { CalendarDays, Clock, QrCode, RotateCcw, Trash2, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import QrCheckInPass from '../reserve/QrCheckInPass.jsx';
 import Badge from '../ui/Badge.jsx';
 import Modal from '../ui/Modal.jsx';
+import RecoveryBanner from '../ui/RecoveryBanner.jsx';
 import { useToast } from '../../hooks/useToast.js';
 import api from '../../services/api.js';
 import { queryKeys } from '../../services/queryKeys.js';
@@ -26,15 +27,55 @@ export default function MyReservationsTab({ onLeaveReview }) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [qrReservation, setQrReservation] = useState(null);
-  const [cancellingId, setCancellingId] = useState(null);
+  const [mutationError, setMutationError] = useState('');
+
+  const myQueryKey = useMemo(() => [...queryKeys.reservations, 'my'], []);
 
   const { data: reservations = [], isLoading, isError, refetch } = useQuery({
-    queryKey: [...queryKeys.reservations, 'my'],
+    queryKey: myQueryKey,
     queryFn: async () => {
       const response = await api.get('/reservations/my');
       return response.data?.data?.reservations ?? [];
     },
     staleTime: 30_000,
+  });
+
+  const cancelMutation = useMutation({
+    mutationFn: (reservation) => api.delete(`/reservations/${reservation._id}`),
+    onMutate: async (reservation) => {
+      setMutationError('');
+      await queryClient.cancelQueries({ queryKey: myQueryKey });
+      const previous = queryClient.getQueryData(myQueryKey);
+      queryClient.setQueryData(myQueryKey, (old = []) =>
+        old.map((item) =>
+          item._id === reservation._id ? { ...item, status: 'cancelled' } : item,
+        ),
+      );
+      return { previous };
+    },
+    onError: (err, _reservation, context) => {
+      if (context?.previous) {
+        queryClient.setQueryData(myQueryKey, context.previous);
+      }
+      const message = err?.message || 'Unable to cancel this reservation.';
+      setMutationError(message);
+      toast({
+        variant: 'error',
+        title: 'Cancellation failed',
+        description: message,
+      });
+    },
+    onSuccess: (_data, reservation) => {
+      toast({
+        variant: 'success',
+        title: 'Reservation cancelled',
+        description: `${reservation.confirmationCode} has been released.`,
+      });
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.reservations });
+      queryClient.invalidateQueries({ queryKey: queryKeys.availability });
+    },
   });
 
   const { upcoming, past } = useMemo(() => {
@@ -50,26 +91,8 @@ export default function MyReservationsTab({ onLeaveReview }) {
     return { upcoming: up, past: pa };
   }, [reservations]);
 
-  const handleCancel = async (reservation) => {
-    setCancellingId(reservation._id);
-    try {
-      await api.delete(`/reservations/${reservation._id}`);
-      queryClient.invalidateQueries({ queryKey: queryKeys.reservations });
-      queryClient.invalidateQueries({ queryKey: queryKeys.availability });
-      toast({
-        variant: 'success',
-        title: 'Reservation cancelled',
-        description: `${reservation.confirmationCode} has been released.`,
-      });
-    } catch (err) {
-      toast({
-        variant: 'error',
-        title: 'Cancellation failed',
-        description: err?.message || 'Unable to cancel this reservation.',
-      });
-    } finally {
-      setCancellingId(null);
-    }
+  const handleCancel = (reservation) => {
+    cancelMutation.mutate(reservation);
   };
 
   if (isLoading) {
@@ -99,6 +122,12 @@ export default function MyReservationsTab({ onLeaveReview }) {
 
   return (
     <div className="space-y-10">
+      <RecoveryBanner
+        title="Cancellation Interrupted"
+        message={mutationError}
+        onDismiss={() => setMutationError('')}
+      />
+
       {/* Upcoming */}
       <section>
         <div className="flex items-center justify-between gap-4">
@@ -168,12 +197,14 @@ export default function MyReservationsTab({ onLeaveReview }) {
 
                     <button
                       type="button"
-                      disabled={cancellingId === res._id}
+                      disabled={cancelMutation.isPending && cancelMutation.variables?._id === res._id}
                       onClick={() => handleCancel(res)}
                       className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-ink-muted transition hover:border-burgundy hover:text-burgundy disabled:opacity-50"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      {cancellingId === res._id ? 'Cancelling…' : 'Cancel'}
+                      {cancelMutation.isPending && cancelMutation.variables?._id === res._id
+                        ? 'Cancelling…'
+                        : 'Cancel'}
                     </button>
                   </div>
                 </article>
