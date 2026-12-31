@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Users } from 'lucide-react';
+import QrCheckInBar from '../../components/admin/QrCheckInBar.jsx';
 import Badge from '../../components/ui/Badge.jsx';
 import { useToast } from '../../hooks/useToast.js';
 import api from '../../services/api.js';
@@ -92,6 +93,8 @@ export default function AdminFloorPage() {
           ))}
         </div>
       </div>
+
+      <QrCheckInBar onCheckedIn={(tableId) => setSelectedTableId(tableId)} />
 
       {/* Interactive Floor Plan */}
       <div className="ambra-card overflow-hidden">
