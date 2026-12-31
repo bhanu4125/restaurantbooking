@@ -1,3 +1,7 @@
+import {
+  emitReservationCreated,
+  emitReservationUpdated,
+} from '../realtime/socket.js';
 import AppError from '../utils/AppError.js';
 import {
   cancelReservation,
@@ -16,6 +20,7 @@ import {
  */
 export const createReservationHandler = async (req, res) => {
   const reservation = await createReservation({ payload: req.body, user: req.user || null });
+  emitReservationCreated(reservation);
   res.status(201).json({
     status: 'success',
     data: { reservation },
@@ -88,6 +93,7 @@ export const updateReservationHandler = async (req, res) => {
     payload: req.body,
     user: req.user,
   });
+  emitReservationUpdated(reservation);
   res.status(200).json({
     status: 'success',
     data: { reservation },
@@ -99,6 +105,7 @@ export const updateReservationHandler = async (req, res) => {
  */
 export const cancelReservationHandler = async (req, res) => {
   const reservation = await cancelReservation({ id: req.params.id, user: req.user });
+  emitReservationUpdated(reservation);
   res.status(200).json({
     status: 'success',
     message: 'Reservation cancelled',
@@ -114,6 +121,7 @@ export const updateReservationStatusHandler = async (req, res) => {
     id: req.params.id,
     status: req.body.status,
   });
+  emitReservationUpdated(reservation);
   res.status(200).json({
     status: 'success',
     data: { reservation },

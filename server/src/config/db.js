@@ -93,7 +93,7 @@ export async function disconnectDB() {
  * shutdown sequence: stop accepting HTTP traffic → run optional cleanup →
  * close MongoDB → exit. Forces exit if cleanup hangs past the timeout.
  */
-export function registerGracefulShutdown(server, { onShutdown } = {}) {
+export function registerGracefulShutdown(server, { onShutdown, beforeShutdown } = {}) {
   let shuttingDown = false;
 
   const shutdown = async (signal, exitCode = 0) => {
@@ -112,6 +112,12 @@ export function registerGracefulShutdown(server, { onShutdown } = {}) {
     forceExitTimer.unref?.();
 
     try {
+      // Stop realtime transports first so open WebSockets do not hold the HTTP
+      // server open while it drains.
+      if (typeof beforeShutdown === 'function') {
+        await beforeShutdown();
+      }
+
       if (server?.listening) {
         await new Promise((resolve, reject) => {
           server.close((error) => (error ? reject(error) : resolve()));

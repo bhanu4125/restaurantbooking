@@ -1,4 +1,5 @@
 import Table, { TABLE_STATUS_LABELS, TABLE_ZONES } from '../models/Table.js';
+import { emitTableUpdated } from '../realtime/socket.js';
 import AppError from '../utils/AppError.js';
 
 const groupByZone = (tables) => TABLE_ZONES.map((zone) => {
@@ -109,6 +110,8 @@ export const updateTableStatus = async (req, res) => {
     throw new AppError('Table not found.', 404, { code: 'TABLE_NOT_FOUND' });
   }
 
+  emitTableUpdated(table);
+
   res.status(200).json({
     status: 'success',
     data: { table },
@@ -129,6 +132,8 @@ export const updateTable = async (req, res) => {
   if (!table) {
     throw new AppError('Table not found.', 404, { code: 'TABLE_NOT_FOUND' });
   }
+
+  emitTableUpdated(table);
 
   res.status(200).json({
     status: 'success',

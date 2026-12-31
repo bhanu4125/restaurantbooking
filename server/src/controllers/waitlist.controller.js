@@ -1,3 +1,4 @@
+import { emitReservationCreated, emitWaitlistUpdated } from '../realtime/socket.js';
 import {
   cancelWaitlistEntry,
   getWaitlistPosition,
@@ -13,6 +14,10 @@ import {
  */
 export const joinWaitlistHandler = async (req, res) => {
   const result = await joinWaitlist({ payload: req.body, user: req.user || null });
+  emitWaitlistUpdated(result.entry, {
+    position: result.position,
+    queueLength: result.queueLength,
+  });
   res.status(result.alreadyOnWaitlist ? 200 : 201).json({
     status: 'success',
     data: {
@@ -91,6 +96,10 @@ export const listWaitlistHandler = async (req, res) => {
  */
 export const updateWaitlistStatusHandler = async (req, res) => {
   const result = await updateWaitlistStatus({ id: req.params.id, status: req.body.status });
+  emitWaitlistUpdated(result.entry, {
+    position: result.position,
+    queueLength: result.queueLength,
+  });
   res.status(200).json({
     status: 'success',
     data: {
@@ -111,6 +120,8 @@ export const promoteWaitlistHandler = async (req, res) => {
     id: req.params.id,
     payload: req.body,
   });
+  emitReservationCreated(reservation);
+  emitWaitlistUpdated(waitlistEntry, { position: null, queueLength: null });
   res.status(201).json({
     status: 'success',
     data: { reservation, waitlistEntry },
@@ -122,6 +133,10 @@ export const promoteWaitlistHandler = async (req, res) => {
  */
 export const cancelWaitlistHandler = async (req, res) => {
   const result = await cancelWaitlistEntry({ id: req.params.id, user: req.user });
+  emitWaitlistUpdated(result.entry, {
+    position: result.position,
+    queueLength: result.queueLength,
+  });
   res.status(200).json({
     status: 'success',
     data: { entry: result.entry },
