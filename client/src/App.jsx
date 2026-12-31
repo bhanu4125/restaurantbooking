@@ -3,12 +3,14 @@ import EnvironmentSection from './components/landing/EnvironmentSection.jsx';
 import HeroMedia from './components/landing/HeroMedia.jsx';
 import HeroTop from './components/landing/HeroTop.jsx';
 import Navbar from './components/landing/Navbar.jsx';
+import OccasionsCarousel from './components/landing/OccasionsCarousel.jsx';
 import SignatureMenu from './components/landing/SignatureMenu.jsx';
 import StorySocialProof from './components/landing/StorySocialProof.jsx';
 import StoryStatement from './components/landing/StoryStatement.jsx';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
+import MenuPage from './pages/MenuPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import StyleguidePage from './pages/StyleguidePage.jsx';
 
@@ -41,6 +43,9 @@ function HomePage() {
 
         {/* Interactive rooms bento */}
         <EnvironmentSection />
+
+        {/* Category carousel → filtered /menu */}
+        <OccasionsCarousel />
       </main>
 
       <footer className="border-t border-hairline">
@@ -60,6 +65,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/menu" element={<MenuPage />} />
 
       <Route
         path="/login"
