@@ -10,6 +10,7 @@ import StepFloorPlan from '../components/reserve/StepFloorPlan.jsx';
 import StepGuestDetails from '../components/reserve/StepGuestDetails.jsx';
 import StepPreOrder from '../components/reserve/StepPreOrder.jsx';
 import WaitlistModal from '../components/reserve/WaitlistModal.jsx';
+import RecoveryBanner from '../components/ui/RecoveryBanner.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
 import api from '../services/api.js';
@@ -240,12 +241,14 @@ export default function ReservePage() {
               </div>
 
               {submitError && (
-                <p
-                  role="alert"
-                  className="mt-6 rounded-xl bg-burgundy-soft px-4 py-3 text-xs font-semibold text-burgundy"
-                >
-                  {submitError}
-                </p>
+                <div className="mt-6">
+                  <RecoveryBanner
+                    title="Reservation Could Not Complete"
+                    message={submitError}
+                    onRetry={handleConfirmBooking}
+                    onDismiss={() => setSubmitError('')}
+                  />
+                </div>
               )}
 
               <div className="mt-8 flex items-center justify-between gap-4 border-t border-hairline pt-6">
