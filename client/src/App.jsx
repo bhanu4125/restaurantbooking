@@ -4,6 +4,7 @@ import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
 import BookingConfirmationPage from './pages/BookingConfirmationPage.jsx';
 import HomePage from './pages/HomePage.jsx';
+import ManageBookingPage from './pages/ManageBookingPage.jsx';
 import MenuPage from './pages/MenuPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import ReservePage from './pages/ReservePage.jsx';
@@ -19,6 +20,7 @@ export default function App() {
       <Route path="/menu" element={<MenuPage />} />
       <Route path="/reserve" element={<ReservePage />} />
       <Route path="/reservation-confirmed" element={<BookingConfirmationPage />} />
+      <Route path="/manage-booking" element={<ManageBookingPage />} />
 
       <Route
         path="/login"
