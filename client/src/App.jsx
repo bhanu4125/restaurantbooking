@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
-import { CalendarDays, Clock3, MapPin, ShieldCheck, UserRound, Wine } from 'lucide-react';
+import { CalendarDays, Clock3, MapPin, Wine } from 'lucide-react';
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
+import Navbar from './components/landing/Navbar.jsx';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
-import { useAuth } from './hooks/useAuth.js';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import StyleguidePage from './pages/StyleguidePage.jsx';
@@ -32,58 +32,9 @@ const rooms = [
 ];
 
 function HomePage() {
-  const { isAuthenticated, isAdmin, user } = useAuth();
-
   return (
     <div className="min-h-screen bg-cream text-ink">
-      <header className="border-b border-hairline bg-cream/90 backdrop-blur">
-        <div className="ambra-shell flex h-20 items-center justify-between gap-4">
-          <Link to="/" className="flex items-baseline gap-2.5" aria-label="AMBRA home">
-            <span className="font-display text-3xl leading-none tracking-[0.08em] text-burgundy">AMBRA</span>
-            <span className="hidden text-[10px] font-bold uppercase tracking-editorial text-ink-muted sm:inline">
-              Ristorante
-            </span>
-          </Link>
-
-          <nav className="flex items-center gap-2 sm:gap-4" aria-label="Primary">
-            {isAuthenticated ? (
-              <>
-                {isAdmin && (
-                  <Link
-                    to="/admin"
-                    className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted transition hover:text-burgundy sm:inline-flex"
-                  >
-                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                    Admin
-                  </Link>
-                )}
-                <Link
-                  to="/account"
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted transition hover:text-burgundy"
-                >
-                  <UserRound className="h-4 w-4" aria-hidden="true" />
-                  {user?.name?.split(' ')[0] || 'Account'}
-                </Link>
-              </>
-            ) : (
-              <Link
-                to="/login"
-                className="rounded-full px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted transition hover:text-burgundy"
-              >
-                Sign in
-              </Link>
-            )}
-
-            <Link
-              to="/account"
-              className="inline-flex items-center gap-2 rounded-full bg-burgundy px-5 py-2.5 text-xs font-bold uppercase tracking-[0.18em] text-cream transition hover:bg-burgundy-dark"
-            >
-              <CalendarDays className="h-4 w-4" aria-hidden="true" />
-              Reserve
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <Navbar />
 
       <main>
         {/* Hero */}
