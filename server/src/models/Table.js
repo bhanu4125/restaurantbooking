@@ -10,9 +10,17 @@ export const TABLE_ZONES = Object.freeze([
 export const TABLE_STATUSES = Object.freeze([
   'available',
   'reserved',
-  'occupied',
-  'maintenance',
+  'seated',
+  'cleaning',
 ]);
+
+// Display labels used by the host floor plan and live status controls.
+export const TABLE_STATUS_LABELS = Object.freeze({
+  available: 'Available',
+  reserved: 'Reserved',
+  seated: 'Seated',
+  cleaning: 'Cleaning',
+});
 
 export const TABLE_SHAPES = Object.freeze(['round', 'square', 'rectangle']);
 
