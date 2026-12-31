@@ -102,7 +102,7 @@ export default function SignatureMenu() {
   const dishes = useMemo(() => resolveSignatureDishes(data), [data]);
 
   return (
-    <section id="signature-menu" className="border-t border-hairline bg-cream">
+    <section id="signature-menu" className="scroll-mt-20 border-t border-hairline bg-cream">
       <div className="ambra-shell py-16 sm:py-20 lg:py-24">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-12">
           <div className="max-w-3xl">

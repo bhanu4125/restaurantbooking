@@ -44,13 +44,13 @@ function BasilLeaf({ className = '' }) {
  */
 export default function HeroTop({ onReserve }) {
   const ctaClasses =
-    'group inline-flex items-center gap-3 rounded-full bg-burgundy px-7 py-3.5 text-sm font-bold tracking-[0.02em] text-cream shadow-lift transition-colors duration-200 hover:bg-burgundy-dark';
+    'group inline-flex w-full items-center justify-center gap-3 rounded-full bg-burgundy px-7 py-3.5 text-sm font-bold tracking-[0.02em] text-cream shadow-lift transition-colors duration-200 hover:bg-burgundy-dark sm:w-auto';
 
   return (
     <section className="relative overflow-hidden bg-cream">
-      <div className="ambra-shell pb-9 pt-9 sm:pb-11 sm:pt-12 lg:pb-12 lg:pt-14">
+      <div className="ambra-shell pb-9 pt-8 sm:pb-11 sm:pt-12 lg:pb-12 lg:pt-14">
         <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_340px]">
-          <h1 className="font-display text-[clamp(3.25rem,9.4vw,8.4rem)] uppercase leading-[0.86] tracking-[0.005em] text-ink">
+          <h1 className="font-display text-[clamp(2.85rem,11vw,8.4rem)] uppercase leading-[0.86] tracking-[0.005em] text-ink">
             <span className="block">Where every</span>
             <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-2 sm:gap-x-4">
               <span>Bite</span>

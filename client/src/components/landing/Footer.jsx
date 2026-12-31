@@ -68,7 +68,7 @@ export default function Footer() {
   };
 
   return (
-    <footer id="contact" className="border-t border-hairline bg-cream text-ink">
+    <footer id="contact" className="scroll-mt-20 border-t border-hairline bg-cream text-ink">
       <div className="ambra-shell py-16 sm:py-20 lg:py-24">
         {/* Top row: editorial statement + newsletter */}
         <div className="grid gap-12 border-b border-hairline pb-14 lg:grid-cols-12 lg:gap-16">

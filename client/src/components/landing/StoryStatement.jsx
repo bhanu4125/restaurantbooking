@@ -28,13 +28,13 @@ export default function StoryStatement() {
         &mdash; so that the table feels less like a reservation and more like a private atelier.
       </p>
 
-      <div className="mt-10 grid grid-cols-3 divide-x divide-hairline border-y border-hairline">
+      <div className="mt-8 grid grid-cols-3 divide-x divide-hairline border-y border-hairline sm:mt-10">
         {METRICS.map((metric) => (
-          <div key={metric.label} className="px-3 py-6 first:pl-0 last:pr-0 sm:px-5 sm:py-7">
-            <p className="font-display text-[clamp(2rem,3.8vw,3.5rem)] leading-none text-ink">
+          <div key={metric.label} className="min-w-0 px-2.5 py-5 first:pl-0 last:pr-0 sm:px-5 sm:py-7">
+            <p className="font-display text-[clamp(1.85rem,3.8vw,3.5rem)] leading-none text-ink">
               {metric.value}
             </p>
-            <p className="mt-2.5 text-[10px] font-bold uppercase leading-snug tracking-[0.16em] text-ink-muted sm:text-[11px]">
+            <p className="mt-2 text-[9px] font-bold uppercase leading-snug tracking-[0.12em] text-ink-muted sm:mt-2.5 sm:text-[11px] sm:tracking-[0.16em]">
               {metric.label}
             </p>
           </div>

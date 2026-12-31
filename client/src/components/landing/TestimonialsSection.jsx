@@ -109,7 +109,7 @@ export default function TestimonialsSection() {
     'inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 bg-cream text-ink transition duration-200 hover:border-burgundy hover:bg-burgundy hover:text-cream';
 
   return (
-    <section id="testimonials" className="border-t border-hairline bg-cream-deep/55">
+    <section id="testimonials" className="scroll-mt-20 border-t border-hairline bg-cream-deep/55">
       <div className="ambra-shell py-16 sm:py-20 lg:py-24">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-12">
           <div className="max-w-3xl">
