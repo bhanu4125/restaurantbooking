@@ -1,3 +1,112 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────
+   AMBRA editorial design tokens
+   Cream paper · burgundy ink · charcoal type · hairline rules
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --ambra-cream: #faf8f5;
+  --ambra-cream-light: #fcfbf9;
+  --ambra-cream-deep: #f2ede5;
+  --ambra-burgundy: #7a1c1c;
+  --ambra-burgundy-dark: #5c1313;
+  --ambra-burgundy-soft: #f3e6e3;
+  --ambra-ink: #181615;
+  --ambra-ink-muted: #6b645d;
+  --ambra-hairline: #e5dfd5;
+  --ambra-gold: #b08d57;
+  --ambra-gold-soft: #e9dcc7;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-cream font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-normal tracking-[0.01em];
+  }
+
+  ::selection {
+    background-color: var(--ambra-burgundy);
+    color: var(--ambra-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ambra-burgundy);
+    outline-offset: 3px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Slim, warm scrollbars on WebKit browsers */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--ambra-cream);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #d6cec2;
+    border: 2px solid var(--ambra-cream);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--ambra-burgundy);
+  }
+}
+
+@layer components {
+  .ambra-shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .ambra-eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-editorial text-burgundy;
+  }
+
+  .ambra-rule {
+    @apply h-px w-full border-0 bg-hairline;
+  }
+
+  .ambra-card {
+    @apply rounded-2xl border border-hairline bg-cream-light/90 shadow-card;
+  }
+
+  .ambra-input {
+    @apply w-full rounded-xl border border-hairline bg-white/70 px-4 py-3 text-sm text-ink transition placeholder:text-ink-soft focus:border-burgundy focus:outline-none focus:ring-2 focus:ring-burgundy/15;
+  }
+
+  .ambra-label {
+    @apply mb-1.5 block text-[11px] font-bold uppercase tracking-[0.18em] text-ink-muted;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .ambra-grain {
+    background-image: radial-gradient(rgba(24, 22, 21, 0.035) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+}
