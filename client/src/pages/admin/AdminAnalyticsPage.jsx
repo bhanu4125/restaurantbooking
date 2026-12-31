@@ -3,7 +3,12 @@ import { useQuery } from '@tanstack/react-query';
 import {
   Area,
   AreaChart,
+  Bar,
+  BarChart,
   CartesianGrid,
+  Cell,
+  Pie,
+  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -14,6 +19,7 @@ import { queryKeys } from '../../services/queryKeys.js';
 import { cn } from '../../utils/cn.js';
 
 const WINDOWS = [7, 14, 30];
+const ZONE_COLORS = ['#7A1C1C', '#B08D57', '#3F6B4F', '#181615'];
 
 const currencyFormatter = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -38,6 +44,8 @@ export default function AdminAnalyticsPage() {
   });
 
   const dailySeries = analytics?.dailyCovers || [];
+  const peakHours = analytics?.peakHours || [];
+  const zoneOccupancy = analytics?.zoneOccupancy || [];
   const summary = analytics?.summary || {};
   const preOrderRevenue = analytics?.preOrders?.estimatedRevenue ?? 0;
 
@@ -151,6 +159,101 @@ export default function AdminAnalyticsPage() {
           </div>
         )}
       </section>
+
+      {/* Peak Dining Hours Bar Chart + Zone Occupancy Donut Chart */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="ambra-card p-6">
+          <div className="mb-4">
+            <p className="ambra-eyebrow">Seating Demand</p>
+            <h2 className="mt-1 font-display text-2xl uppercase text-ink">Peak Dining Hours</h2>
+          </div>
+
+          {isLoading ? (
+            <div className="h-64 animate-pulse rounded-2xl bg-cream-deep" />
+          ) : (
+            <div className="h-64 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={peakHours} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E5DFD5" />
+                  <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#6B645D' }} />
+                  <YAxis tick={{ fontSize: 11, fill: '#6B645D' }} allowDecimals={false} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: '#FAF8F5',
+                      borderColor: '#E5DFD5',
+                      borderRadius: '12px',
+                      fontSize: '12px',
+                    }}
+                  />
+                  <Bar dataKey="covers" name="Covers" fill="#7A1C1C" radius={[6, 6, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
+        </section>
+
+        <section className="ambra-card p-6">
+          <div className="mb-4">
+            <p className="ambra-eyebrow">Room Mix</p>
+            <h2 className="mt-1 font-display text-2xl uppercase text-ink">
+              Dining Zone Occupancy
+            </h2>
+          </div>
+
+          {isLoading ? (
+            <div className="h-64 animate-pulse rounded-2xl bg-cream-deep" />
+          ) : (
+            <div className="grid items-center gap-4 sm:grid-cols-2">
+              <div className="h-56 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={zoneOccupancy}
+                      dataKey="covers"
+                      nameKey="zone"
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={52}
+                      outerRadius={82}
+                      paddingAngle={3}
+                    >
+                      {zoneOccupancy.map((entry, idx) => (
+                        <Cell
+                          key={entry.zone}
+                          fill={ZONE_COLORS[idx % ZONE_COLORS.length]}
+                        />
+                      ))}
+                    </Pie>
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: '#FAF8F5',
+                        borderColor: '#E5DFD5',
+                        borderRadius: '12px',
+                        fontSize: '12px',
+                      }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+
+              <ul className="space-y-2.5 text-xs">
+                {zoneOccupancy.map((z, idx) => (
+                  <li key={z.zone} className="flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-2 text-ink">
+                      <span
+                        className="h-2.5 w-2.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: ZONE_COLORS[idx % ZONE_COLORS.length] }}
+                      />
+                      <span className="truncate font-semibold">{z.zone}</span>
+                    </span>
+                    <span className="font-bold text-ink-muted">{z.occupancyRate}%</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }
