@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
+import AdminLayout from './components/admin/AdminLayout.jsx';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
 import RouteMetaManager from './components/routing/RouteMetaManager.jsx';
@@ -8,6 +9,7 @@ import { QuickReserveProvider } from './context/QuickReserveContext.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
 import { useToast } from './hooks/useToast.js';
 import AccountPage from './pages/AccountPage.jsx';
+import AdminDashboardPage from './pages/admin/AdminDashboardPage.jsx';
 import BookingConfirmationPage from './pages/BookingConfirmationPage.jsx';
 import ContactPage from './pages/ContactPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
@@ -17,7 +19,6 @@ import LoginPage from './pages/LoginPage.jsx';
 import ManageBookingPage from './pages/ManageBookingPage.jsx';
 import MenuPage from './pages/MenuPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
-import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 import ReservePage from './pages/ReservePage.jsx';
 import StoryPage from './pages/StoryPage.jsx';
@@ -79,18 +80,11 @@ export default function App() {
         <Route path="/account" element={<AccountPage />} />
       </Route>
 
-      <Route element={<AdminRoute />}>
-        <Route
-          path="/admin"
-          element={(
-            <PlaceholderPage
-              eyebrow="Admin Atelier"
-              title="Operations"
-              description="Floor plan, reservations, menu and analytics dashboards arrive in Phases 3 and 4."
-            />
-          )}
-        />
-      </Route>
+          <Route element={<AdminRoute />}>
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminDashboardPage />} />
+            </Route>
+          </Route>
 
       <Route path="/styleguide" element={<StyleguidePage />} />
 
