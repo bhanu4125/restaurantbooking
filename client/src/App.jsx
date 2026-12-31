@@ -5,6 +5,7 @@ import { useRealtimeTables } from './hooks/useRealtimeTables.js';
 import HomePage from './pages/HomePage.jsx';
 import MenuPage from './pages/MenuPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
+import ReservePage from './pages/ReservePage.jsx';
 import StyleguidePage from './pages/StyleguidePage.jsx';
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/menu" element={<MenuPage />} />
+      <Route path="/reserve" element={<ReservePage />} />
 
       <Route
         path="/login"
