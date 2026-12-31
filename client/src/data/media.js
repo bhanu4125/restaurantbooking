@@ -70,6 +70,26 @@ export const media = {
       },
     ],
   },
+  environment: {
+    zones: {
+      'intimate-dining': {
+        src: unsplash('photo-1414235077428-338989a2e8c0', 1400),
+        alt: 'Candlelit tables and velvet booths in the intimate dining room',
+      },
+      'private-events': {
+        src: unsplash('photo-1519167758481-83f550bb49b3', 1400),
+        alt: 'Grand private events salon set for a celebration',
+      },
+      'curated-wine-cellar': {
+        src: unsplash('photo-1568213816046-0ee1c42bd559', 1400),
+        alt: 'Oak-lined curated wine cellar lined with reserve vintages',
+      },
+      'seasonal-outdoor-terrace': {
+        src: unsplash('photo-1578474846511-04ba529f0b88', 1400),
+        alt: 'Olive-shaded seasonal terrace set for a dusky dinner',
+      },
+    },
+  },
 };
 
 export default media;
