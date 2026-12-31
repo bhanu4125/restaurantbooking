@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import adminRoutes from './admin.routes.js';
 import authRoutes from './auth.routes.js';
 import availabilityRoutes from './availability.routes.js';
 import eventRoutes from './event.routes.js';
@@ -20,5 +21,6 @@ router.use('/waitlist', waitlistRoutes);
 router.use('/reviews', reviewRoutes);
 router.use('/events', eventRoutes);
 router.use('/newsletter', newsletterRoutes);
+router.use('/admin', adminRoutes);
 
 export default router;
