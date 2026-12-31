@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import EnvironmentSection from './components/landing/EnvironmentSection.jsx';
+import Footer from './components/landing/Footer.jsx';
 import HeroMedia from './components/landing/HeroMedia.jsx';
 import HeroTop from './components/landing/HeroTop.jsx';
 import Navbar from './components/landing/Navbar.jsx';
@@ -52,12 +53,7 @@ function HomePage() {
         <TestimonialsSection />
       </main>
 
-      <footer className="border-t border-hairline">
-        <div className="ambra-shell flex flex-col justify-between gap-2 py-7 text-xs text-ink-muted sm:flex-row">
-          <span>© {new Date().getFullYear()} AMBRA Ristorante. All rights reserved.</span>
-          <span className="font-bold uppercase tracking-[0.24em] text-burgundy">AMBRA</span>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
