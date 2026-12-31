@@ -1,6 +1,5 @@
-import { motion } from 'framer-motion';
-import { CalendarDays, Clock3, MapPin, Wine } from 'lucide-react';
-import { Link, Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import HeroTop from './components/landing/HeroTop.jsx';
 import Navbar from './components/landing/Navbar.jsx';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
@@ -32,104 +31,15 @@ const rooms = [
 ];
 
 function HomePage() {
+  const navigate = useNavigate();
+
   return (
     <div className="min-h-screen bg-cream text-ink">
       <Navbar />
 
       <main>
-        {/* Hero */}
-        <section className="ambra-grain relative overflow-hidden">
-          <div className="ambra-shell grid gap-14 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:py-24">
-            <div>
-              <motion.p
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="ambra-eyebrow"
-              >
-                Fine Dining · Wine Cellar · Seasonal Terrace
-              </motion.p>
-
-              <motion.h1
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.08 }}
-                className="mt-5 font-display text-[clamp(4.75rem,13vw,10.5rem)] leading-[0.86] tracking-[0.01em] text-ink"
-              >
-                AMBRA
-              </motion.h1>
-
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.16 }}
-                className="mt-6 max-w-xl text-lg leading-relaxed text-ink-muted"
-              >
-                Four distinctive rooms. Sixteen tables. A seasonal menu shaped by fire, patience and
-                quiet precision. Reserve your evening, pre-order signature dishes and let us compose
-                the rest.
-              </motion.p>
-
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.24 }}
-                className="mt-9 flex flex-wrap items-center gap-4"
-              >
-                <Link
-                  to="/account"
-                  className="inline-flex items-center gap-2 rounded-full bg-burgundy px-7 py-3.5 text-sm font-bold text-cream shadow-lift transition hover:bg-burgundy-dark"
-                >
-                  <CalendarDays className="h-4 w-4" aria-hidden="true" />
-                  Reserve a table
-                </Link>
-                <span className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted">
-                  <MapPin className="h-4 w-4 text-burgundy" aria-hidden="true" />
-                  12 Via del Sole · Open Tuesday to Sunday
-                </span>
-              </motion.div>
-            </div>
-
-            {/* Editorial seating card */}
-            <motion.aside
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="relative"
-            >
-              <div
-                className="absolute -right-4 -top-4 hidden h-28 w-28 rounded-full border border-gold/50 sm:block"
-                aria-hidden="true"
-              />
-              <div className="ambra-card overflow-hidden p-3">
-                <div className="flex aspect-[4/5] flex-col justify-between rounded-xl bg-ink p-7 text-cream">
-                  <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold uppercase tracking-editorial text-gold-soft">
-                      Tonight&apos;s seating
-                    </span>
-                    <Wine className="h-5 w-5 text-gold" aria-hidden="true" />
-                  </div>
-
-                  <div>
-                    <p className="font-display text-5xl leading-none sm:text-6xl">17:00 — 22:00</p>
-                    <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/70">
-                      Sixteen tables across four rooms — or one grand private salon for the
-                      evenings you will remember.
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-cream/15 pt-4 text-[10px] font-bold uppercase tracking-[0.22em] text-cream/55">
-                    <span className="inline-flex items-center gap-2">
-                      <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
-                      Seatings every 30 min
-                    </span>
-                    <span className="text-gold-soft">Est. 2026</span>
-                  </div>
-                </div>
-              </div>
-            </motion.aside>
-          </div>
-        </section>
+        {/* Hero top row */}
+        <HeroTop onReserve={() => navigate('/account')} />
 
         {/* Rooms */}
         <section className="border-t border-hairline bg-cream-deep/55">
