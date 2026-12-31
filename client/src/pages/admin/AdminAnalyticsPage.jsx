@@ -1,0 +1,156 @@
+import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import api from '../../services/api.js';
+import { queryKeys } from '../../services/queryKeys.js';
+import { cn } from '../../utils/cn.js';
+
+const WINDOWS = [7, 14, 30];
+
+const currencyFormatter = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
+
+/**
+ * Analytics Overview (/admin/analytics) — Recharts Daily Covers & Reservations
+ * Area Chart (Peak Hours & Zone Occupancy charts added in PR 85).
+ */
+export default function AdminAnalyticsPage() {
+  const [days, setDays] = useState(14);
+
+  const { data: analytics, isLoading } = useQuery({
+    queryKey: [...queryKeys.analytics, { days }],
+    queryFn: async () => {
+      const response = await api.get('/admin/analytics', { params: { days } });
+      return response.data?.data ?? null;
+    },
+    staleTime: 60_000,
+  });
+
+  const dailySeries = analytics?.dailyCovers || [];
+  const summary = analytics?.summary || {};
+  const preOrderRevenue = analytics?.preOrders?.estimatedRevenue ?? 0;
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="ambra-eyebrow">Performance</p>
+          <h1 className="mt-1 font-display text-4xl uppercase text-ink">Analytics Overview</h1>
+        </div>
+
+        <div className="flex gap-2" role="group" aria-label="Analytics time window">
+          {WINDOWS.map((w) => (
+            <button
+              key={w}
+              type="button"
+              onClick={() => setDays(w)}
+              className={cn(
+                'rounded-full border px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] transition',
+                days === w
+                  ? 'border-burgundy bg-burgundy text-cream'
+                  : 'border-hairline bg-white text-ink-muted hover:border-burgundy',
+              )}
+            >
+              {w} Days
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Summary KPIs */}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="ambra-card p-5">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">
+            Total Covers
+          </p>
+          <p className="mt-1 font-display text-3xl text-ink">{summary.totalCovers ?? 0}</p>
+        </div>
+        <div className="ambra-card p-5">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">
+            Reservations
+          </p>
+          <p className="mt-1 font-display text-3xl text-ink">{summary.totalReservations ?? 0}</p>
+        </div>
+        <div className="ambra-card p-5">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">
+            Pre-Order Revenue
+          </p>
+          <p className="mt-1 font-display text-3xl text-burgundy">
+            {currencyFormatter.format(preOrderRevenue)}
+          </p>
+        </div>
+        <div className="ambra-card p-5">
+          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-ink-soft">
+            Avg Party Size
+          </p>
+          <p className="mt-1 font-display text-3xl text-ink">{summary.averagePartySize ?? '—'}</p>
+        </div>
+      </div>
+
+      {/* Daily Covers & Reservations Area Chart */}
+      <section className="ambra-card p-6">
+        <div className="mb-4">
+          <p className="ambra-eyebrow">Service Volume</p>
+          <h2 className="mt-1 font-display text-2xl uppercase text-ink">
+            Daily Covers &amp; Bookings
+          </h2>
+        </div>
+
+        {isLoading ? (
+          <div className="h-72 animate-pulse rounded-2xl bg-cream-deep" />
+        ) : (
+          <div className="h-72 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={dailySeries} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="ambraCoversGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#7A1C1C" stopOpacity={0.35} />
+                    <stop offset="95%" stopColor="#7A1C1C" stopOpacity={0.02} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" stroke="#E5DFD5" />
+                <XAxis dataKey="dayLabel" tick={{ fontSize: 11, fill: '#6B645D' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#6B645D' }} allowDecimals={false} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#FAF8F5',
+                    borderColor: '#E5DFD5',
+                    borderRadius: '12px',
+                    fontSize: '12px',
+                  }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="covers"
+                  name="Covers"
+                  stroke="#7A1C1C"
+                  strokeWidth={2.5}
+                  fill="url(#ambraCoversGrad)"
+                />
+                <Area
+                  type="monotone"
+                  dataKey="reservations"
+                  name="Bookings"
+                  stroke="#B08D57"
+                  strokeWidth={2}
+                  fill="transparent"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+      </section>
+    </div>
+  );
+}

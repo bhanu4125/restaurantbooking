@@ -9,6 +9,7 @@ import { QuickReserveProvider } from './context/QuickReserveContext.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
 import { useToast } from './hooks/useToast.js';
 import AccountPage from './pages/AccountPage.jsx';
+import AdminAnalyticsPage from './pages/admin/AdminAnalyticsPage.jsx';
 import AdminDashboardPage from './pages/admin/AdminDashboardPage.jsx';
 import AdminFloorPage from './pages/admin/AdminFloorPage.jsx';
 import AdminInquiriesPage from './pages/admin/AdminInquiriesPage.jsx';
@@ -93,6 +94,7 @@ export default function App() {
               <Route path="waitlist" element={<AdminWaitlistPage />} />
               <Route path="menu" element={<AdminMenuPage />} />
               <Route path="inquiries" element={<AdminInquiriesPage />} />
+              <Route path="analytics" element={<AdminAnalyticsPage />} />
             </Route>
           </Route>
 
