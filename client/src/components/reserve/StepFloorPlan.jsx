@@ -271,7 +271,10 @@ export default function StepFloorPlan({ booking, onSelectTable }) {
           </div>
 
           {/* Hover / Focus Tooltip Bar */}
-          <div className="flex min-h-[48px] items-center justify-between gap-4 border-t border-hairline bg-cream px-5 py-3 text-xs">
+          <div
+            aria-live="polite"
+            className="flex min-h-[48px] items-center justify-between gap-4 border-t border-hairline bg-cream px-5 py-3 text-xs"
+          >
             {hoveredTable ? (
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span className="font-bold text-ink">

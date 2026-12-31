@@ -156,7 +156,17 @@ export default function TestimonialsSection() {
             role="region"
             aria-roledescription="carousel"
             aria-label="Guest testimonials"
-            className="relative z-10 mx-4 -mt-20 rounded-[1.75rem] border border-white/70 bg-cream p-6 shadow-editorial sm:mx-8 sm:-mt-24 sm:p-8 lg:absolute lg:right-8 lg:top-1/2 lg:mx-0 lg:mt-0 lg:w-[430px] lg:-translate-y-1/2 lg:p-9 xl:right-10 xl:w-[460px]"
+            tabIndex={0}
+            onKeyDown={(event) => {
+              if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                goPrev();
+              } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                goNext();
+              }
+            }}
+            className="relative z-10 mx-4 -mt-20 rounded-[1.75rem] border border-white/70 bg-cream p-6 shadow-editorial outline-none sm:mx-8 sm:-mt-24 sm:p-8 lg:absolute lg:right-8 lg:top-1/2 lg:mx-0 lg:mt-0 lg:w-[430px] lg:-translate-y-1/2 lg:p-9 xl:right-10 xl:w-[460px]"
           >
             <div className="flex items-center justify-between gap-3">
               <StarRating rating={activeReview.rating} size="h-[18px] w-[18px]" />
