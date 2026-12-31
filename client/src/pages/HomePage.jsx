@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import EnvironmentSection from '../components/landing/EnvironmentSection.jsx';
 import Footer from '../components/landing/Footer.jsx';
@@ -6,21 +6,20 @@ import HeroMedia from '../components/landing/HeroMedia.jsx';
 import HeroTop from '../components/landing/HeroTop.jsx';
 import Navbar from '../components/landing/Navbar.jsx';
 import OccasionsCarousel from '../components/landing/OccasionsCarousel.jsx';
-import QuickBookDrawer from '../components/landing/QuickBookDrawer.jsx';
 import SignatureMenu from '../components/landing/SignatureMenu.jsx';
 import StorySocialProof from '../components/landing/StorySocialProof.jsx';
 import StoryStatement from '../components/landing/StoryStatement.jsx';
 import TestimonialsSection from '../components/landing/TestimonialsSection.jsx';
 import EditorialReveal from '../components/ui/EditorialReveal.jsx';
+import { useQuickReserve } from '../hooks/useQuickReserve.js';
 
 /**
  * AMBRA Landing Page — warm editorial composition wired with live API
- * hydration, scroll reveals, and the QuickBookDrawer reservation flow.
+ * hydration, scroll reveals, and the global QuickBookDrawer trigger.
  */
 export default function HomePage() {
   const { hash } = useLocation();
-  const [quickBookOpen, setQuickBookOpen] = useState(false);
-  const [quickBookZone, setQuickBookZone] = useState('All Rooms');
+  const { openQuickReserve } = useQuickReserve();
 
   useEffect(() => {
     if (!hash) return;
@@ -30,11 +29,6 @@ export default function HomePage() {
     }
   }, [hash]);
 
-  const openQuickBook = (zoneName = 'All Rooms') => {
-    setQuickBookZone(typeof zoneName === 'string' ? zoneName : 'All Rooms');
-    setQuickBookOpen(true);
-  };
-
   return (
     <div className="min-h-screen overflow-x-clip bg-cream text-ink">
       <Navbar />
@@ -42,12 +36,12 @@ export default function HomePage() {
       <main>
         {/* Hero top row */}
         <EditorialReveal distance={16} duration={0.55} amount={0.05}>
-          <HeroTop onReserve={() => openQuickBook()} />
+          <HeroTop onReserve={() => openQuickReserve()} />
         </EditorialReveal>
 
         {/* Hero media + floating reservation card */}
         <EditorialReveal delay={0.08} distance={20} amount={0.08}>
-          <HeroMedia onReserve={() => openQuickBook()} />
+          <HeroMedia onReserve={() => openQuickReserve()} />
         </EditorialReveal>
 
         {/* Story — social proof + metrics statement */}
@@ -71,7 +65,7 @@ export default function HomePage() {
 
         {/* Interactive rooms bento */}
         <EditorialReveal>
-          <EnvironmentSection onReserveZone={(zoneName) => openQuickBook(zoneName)} />
+          <EnvironmentSection onReserveZone={(zoneName) => openQuickReserve(zoneName)} />
         </EditorialReveal>
 
         {/* Category carousel → filtered /menu */}
@@ -88,12 +82,6 @@ export default function HomePage() {
       <EditorialReveal distance={16}>
         <Footer />
       </EditorialReveal>
-
-      <QuickBookDrawer
-        isOpen={quickBookOpen}
-        onClose={() => setQuickBookOpen(false)}
-        initialZone={quickBookZone}
-      />
     </div>
   );
 }

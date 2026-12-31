@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
+import { QuickReserveProvider } from './context/QuickReserveContext.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
 import AccountPage from './pages/AccountPage.jsx';
 import BookingConfirmationPage from './pages/BookingConfirmationPage.jsx';
@@ -22,7 +23,8 @@ export default function App() {
   useRealtimeTables();
 
   return (
-    <Routes>
+    <QuickReserveProvider>
+      <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/menu" element={<MenuPage />} />
       <Route path="/story" element={<StoryPage />} />
@@ -56,6 +58,7 @@ export default function App() {
       <Route path="/styleguide" element={<StyleguidePage />} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+      </Routes>
+    </QuickReserveProvider>
   );
 }
