@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Users } from 'lucide-react';
+import { UserPlus, Users } from 'lucide-react';
 import QrCheckInBar from '../../components/admin/QrCheckInBar.jsx';
+import WalkInModal from '../../components/admin/WalkInModal.jsx';
 import Badge from '../../components/ui/Badge.jsx';
 import { useToast } from '../../hooks/useToast.js';
 import api from '../../services/api.js';
@@ -30,6 +31,7 @@ export default function AdminFloorPage() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   const [selectedTableId, setSelectedTableId] = useState(null);
+  const [walkInOpen, setWalkInOpen] = useState(false);
 
   const { data: tables = [], isLoading } = useQuery({
     queryKey: queryKeys.tables,
@@ -85,12 +87,20 @@ export default function AdminFloorPage() {
           <h1 className="mt-1 font-display text-4xl uppercase text-ink">Live Floor Manager</h1>
         </div>
 
-        <div className="flex flex-wrap gap-3 text-xs font-semibold text-ink-muted">
+        <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-ink-muted">
           {STATUS_OPTIONS.map((opt) => (
             <Badge key={opt.value} variant={opt.badge} dot>
               {opt.label}
             </Badge>
           ))}
+          <button
+            type="button"
+            onClick={() => setWalkInOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-burgundy px-4 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-cream transition hover:bg-burgundy-dark"
+          >
+            <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
+            Seat Walk-In
+          </button>
         </div>
       </div>
 
@@ -213,6 +223,8 @@ export default function AdminFloorPage() {
           )}
         </div>
       </div>
+
+      <WalkInModal isOpen={walkInOpen} onClose={() => setWalkInOpen(false)} />
     </div>
   );
 }
