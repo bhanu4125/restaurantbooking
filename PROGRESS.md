@@ -10,8 +10,8 @@ Target: **100 commits / 100 PRs across 4 phases** · quality bar: **7+/10**.
 | Phase 1 | Foundation: monorepo, database, auth, validation, errors, seed, client scaffold, UI primitives | 25 / 25 | ✅ Complete |
 | Phase 2 | Backend REST + Socket.IO APIs & warm editorial AMBRA landing page | 25 / 25 | ✅ Complete |
 | Phase 3 | Guest reservation wizard, interactive floor plan, content pages & customer portal | 25 / 25 | ✅ Complete |
-| Phase 4 | Admin operations, analytics, testing & deployment (coming next) | 0 / 25 | ⏳ Pending |
-| **Total** | | **75 / 100** | 🚀 Phase 3 shipped |
+| Phase 4 | Admin operations, Recharts analytics, Vitest integration tests, code-splitting & docs | 25 / 25 | ✅ Complete |
+| **Total** | | **100 / 100** | 🏆 AMBRA Complete |
 
 ## Phase 1 — Foundation (PRs 1–25) ✅
 
@@ -266,10 +266,71 @@ Open `http://localhost:5173` — the editorial landing page is live, and
 | Client lint | `npm run lint -w client` | ✅ clean |
 | Client build | `npm run build -w client` | ✅ succeeds (`dist/` built in 11.48s, 2202 modules transformed) |
 
-## Phase 4 — Polish, Testing & Deployment (PRs 76–100) ⏳
+## Phase 4 — Admin Operations, Testing & Production Hardening (PRs 76–100) ✅
 
-Next: automated tests, accessibility and performance passes, CI, container and
-cloud deployment, monitoring.
+- [x] 76. `/admin` Dashboard Shell with editorial sidebar, live Socket.IO badge & KPI header
+- [x] 77. Live Floor Manager (`/admin/floor`) with real-time table status toggles
+- [x] 78. QR & Confirmation Code Check-In Bar in Floor Manager
+- [x] 79. Reservations Manager (`/admin/reservations`) with filters & inline status actions
+- [x] 80. Walk-In Quick Booking Modal for immediate table assignment
+- [x] 81. Waitlist Queue Manager (`/admin/waitlist`) with Notify & Promote actions
+- [x] 82. Menu CRUD Manager (`/admin/menu`) with `isSignature` & `isAvailable` switches
+- [x] 83. Private Events & Reviews Moderation Panel (`/admin/inquiries`)
+- [x] 84. Analytics Overview (`/admin/analytics`) with Recharts Daily Covers AreaChart
+- [x] 85. Recharts Peak Dining Hours BarChart & Zone Occupancy DonutChart
+- [x] 86. CSV export utility (`csvExport.js`) for Admin Reservations & Analytics
+- [x] 87. Vitest + Supertest configuration in `server/` with isolated `ambra_test` DB
+- [x] 88. Auth & RBAC integration tests
+- [x] 89. Availability & concurrent double-booking prevention integration tests
+- [x] 90. Booking lookup, reschedule, cancellation & waitlist promotion tests
+- [x] 91. Menu filtering, search & Admin CRUD permission tests
+- [x] 92. Reviews & Admin Analytics integration tests
+- [x] 93. NoSQL injection sanitization middleware (`sanitize.js`) & security tests
+- [x] 94. `React.lazy` route code-splitting across `/admin`, `/menu`, `/reserve`, `/gallery`
+- [x] 95. ESLint cleanup pass across `client/` and `server/` + analytics payload unwrap fix
+- [x] 96. Root convenience scripts (`test`, `verify`) & `.env.example` check
+- [x] 97. REST & Socket.IO endpoint reference in `docs/API.md`
+- [x] 98. Comprehensive root `README.md`
+- [x] 99. End-to-end verification (`npm run verify` — lint, 16 Vitest tests, Vite build)
+- [x] 100. Finalize `PROGRESS.md` (100/100 PRs merged)
+
+### Merged PRs — Phase 4
+
+| # | PR title |
+| --- | --- |
+| 76 | feat(client): add /admin dashboard shell with sidebar, live Socket.IO badge and KPIs |
+| 77 | feat(client): add /admin/floor Live Floor Manager with real-time table toggles |
+| 78 | feat(client): add QR and confirmation code check-in bar to Floor Manager |
+| 79 | feat(client): add /admin/reservations manager with filters and inline actions |
+| 80 | feat(client): add Walk-In Quick Booking Modal for hosts |
+| 81 | feat(client): add /admin/waitlist queue manager with notify and promote actions |
+| 82 | feat(client): add /admin/menu CRUD manager with signature and availability toggles |
+| 83 | feat(client): add /admin/inquiries Private Events and Reviews moderation panel |
+| 84 | feat(client): add /admin/analytics overview with Recharts Daily Covers AreaChart |
+| 85 | feat(client): add Peak Dining Hours BarChart and Zone Occupancy DonutChart |
+| 86 | feat(client): add CSV export utility for Admin Reservations and Analytics |
+| 87 | test(server): configure Vitest + Supertest with isolated test DB helpers |
+| 88 | test(server): add Auth and RBAC integration tests |
+| 89 | test(server): add availability and concurrent double-booking integration tests |
+| 90 | test(server): add booking lookup, reschedule, cancel and waitlist promotion tests |
+| 91 | test(server): add Menu filtering, search and Admin CRUD integration tests |
+| 92 | test(server): add Reviews and Admin Analytics integration tests |
+| 93 | feat(server): add NoSQL injection sanitization middleware and security tests |
+| 94 | perf(client): add React.lazy code-splitting across routes |
+| 95 | chore: fix analytics payload unwrap and verify clean lint pass |
+| 96 | chore: add root test and verify convenience scripts |
+| 97 | docs: add REST and Socket.IO endpoint reference in docs/API.md |
+| 98 | docs: add comprehensive root README.md |
+| 99 | test: record end-to-end verification results across server and client |
+| 100 | docs: finalize PROGRESS.md marking 100/100 PRs complete |
+
+### Phase 4 verification (`npm run verify`)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Server & Client Lint | `npm run lint` | ✅ 0 errors, 0 warnings |
+| Integration Tests | `npm test` (Vitest + Supertest) | ✅ 7 files passed · 16 tests passed |
+| Client Build | `npm run build` (Vite 6) | ✅ Succeeded in 10.88s (code-split chunks) |
 
 ## Conventions
 
