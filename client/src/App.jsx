@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
+import BookingConfirmationPage from './pages/BookingConfirmationPage.jsx';
 import HomePage from './pages/HomePage.jsx';
 import MenuPage from './pages/MenuPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
@@ -17,6 +18,7 @@ export default function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/menu" element={<MenuPage />} />
       <Route path="/reserve" element={<ReservePage />} />
+      <Route path="/reservation-confirmed" element={<BookingConfirmationPage />} />
 
       <Route
         path="/login"
