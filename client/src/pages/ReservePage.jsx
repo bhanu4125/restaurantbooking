@@ -9,6 +9,7 @@ import StepDateTime from '../components/reserve/StepDateTime.jsx';
 import StepFloorPlan from '../components/reserve/StepFloorPlan.jsx';
 import StepGuestDetails from '../components/reserve/StepGuestDetails.jsx';
 import StepPreOrder from '../components/reserve/StepPreOrder.jsx';
+import WaitlistModal from '../components/reserve/WaitlistModal.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { useToast } from '../hooks/useToast.js';
 import api from '../services/api.js';
@@ -39,6 +40,7 @@ export default function ReservePage() {
   const [step, setStep] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [waitlistSlot, setWaitlistSlot] = useState(null);
   const [booking, setBooking] = useState({
     date: getTodayIso(),
     partySize: 2,
@@ -218,7 +220,11 @@ export default function ReservePage() {
 
               <div className="mt-6">
                 {step === 1 ? (
-                  <StepDateTime booking={booking} onChange={updateBooking} />
+                  <StepDateTime
+                    booking={booking}
+                    onChange={updateBooking}
+                    onOpenWaitlist={(slot) => setWaitlistSlot(slot)}
+                  />
                 ) : step === 2 ? (
                   <StepFloorPlan booking={booking} onSelectTable={handleSelectTable} />
                 ) : step === 3 ? (
@@ -289,6 +295,16 @@ export default function ReservePage() {
       </main>
 
       <Footer />
+
+      <WaitlistModal
+        isOpen={Boolean(waitlistSlot)}
+        onClose={() => setWaitlistSlot(null)}
+        date={booking.date}
+        timeSlot={waitlistSlot?.timeSlot || '19:30'}
+        timeSlotLabel={waitlistSlot?.label || '7:30 PM'}
+        partySize={booking.partySize}
+        initialZone={booking.zone}
+      />
     </div>
   );
 }
