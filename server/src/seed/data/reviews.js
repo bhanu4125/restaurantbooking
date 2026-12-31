@@ -13,7 +13,7 @@ export const seedReviews = [
   {
     reservationCode: 'AMB-1002',
     guestName: 'Marcus Chen',
-    rating: 4,
+    rating: 5,
     quote:
       'We hosted eight clients in the Private Events salon and every detail — pacing, pairings, service — was handled with quiet precision.',
     isFeatured: false,
