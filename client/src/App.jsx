@@ -7,9 +7,11 @@ import ContactPage from './pages/ContactPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
 import HomePage from './pages/HomePage.jsx';
+import LoginPage from './pages/LoginPage.jsx';
 import ManageBookingPage from './pages/ManageBookingPage.jsx';
 import MenuPage from './pages/MenuPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
+import RegisterPage from './pages/RegisterPage.jsx';
 import ReservePage from './pages/ReservePage.jsx';
 import StoryPage from './pages/StoryPage.jsx';
 import StyleguidePage from './pages/StyleguidePage.jsx';
@@ -30,16 +32,8 @@ export default function App() {
       <Route path="/reservation-confirmed" element={<BookingConfirmationPage />} />
       <Route path="/manage-booking" element={<ManageBookingPage />} />
 
-      <Route
-        path="/login"
-        element={(
-          <PlaceholderPage
-            eyebrow="Members' Entrance"
-            title="Sign in"
-            description="The full sign-in and registration experience arrives with the guest pages in Phase 2. The API endpoints behind it are already live and rate-limited."
-          />
-        )}
-      />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
 
       <Route element={<ProtectedRoute />}>
         <Route
