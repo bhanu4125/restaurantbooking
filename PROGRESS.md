@@ -9,9 +9,9 @@ Target: **100 commits / 100 PRs across 4 phases** · quality bar: **7+/10**.
 | --- | --- | --- | --- |
 | Phase 1 | Foundation: monorepo, database, auth, validation, errors, seed, client scaffold, UI primitives | 25 / 25 | ✅ Complete |
 | Phase 2 | Backend REST + Socket.IO APIs & warm editorial AMBRA landing page | 25 / 25 | ✅ Complete |
-| Phase 3 | Admin operations & analytics (coming next) | 0 / 25 | ⏳ Pending |
-| Phase 4 | Polish, testing, performance, deployment (coming next) | 0 / 25 | ⏳ Pending |
-| **Total** | | **50 / 100** | 🚀 Phase 2 shipped |
+| Phase 3 | Guest reservation wizard, interactive floor plan, content pages & customer portal | 25 / 25 | ✅ Complete |
+| Phase 4 | Admin operations, analytics, testing & deployment (coming next) | 0 / 25 | ⏳ Pending |
+| **Total** | | **75 / 100** | 🚀 Phase 3 shipped |
 
 ## Phase 1 — Foundation (PRs 1–25) ✅
 
@@ -200,10 +200,71 @@ Open `http://localhost:5173` — the editorial landing page is live, and
 | Client lint | `npm run lint -w client` | ✅ clean |
 | Client build | `npm run build -w client` | ✅ succeeds (`dist/` built in 4.09s, vendor chunks split) |
 
-## Phase 3 — Admin Operations & Analytics (PRs 51–75) ⏳
+## Phase 3 — Guest Reservation Experience, Content Pages & Customer Portal (PRs 51–75) ✅
 
-Next: admin dashboard, menu/table/user management, reservation and event
-pipelines, review moderation, Recharts analytics.
+- [x] 51. `/reserve` Multi-Step Reservation Wizard layout with progress indicator & live summary sidebar
+- [x] 52. Step 1: Date picker, 09:00 AM–11:00 PM time-slot grid with capacity badges, party size & zone filter
+- [x] 53. Step 2: Interactive Visual SVG Floor Plan rendering all 16 tables across 4 zones with real-time Socket.IO status
+- [x] 54. Step 3: Guest Details, Occasion selector & Dietary/Allergy notes
+- [x] 55. Step 4: Optional Signature Pre-Order selector with running subtotal & reservation submission
+- [x] 56. Smart Waitlist Modal & live queue status flow (`POST /api/waitlist`, `GET /api/waitlist/:id/position`)
+- [x] 57. Booking Confirmation Page with `AMB-XXXX` code, QR Check-In Pass (`qrcode.react`) & `.ics` calendar export
+- [x] 58. Self-Service Booking Lookup Page (`/manage-booking`) with reschedule & cancel confirmation dialog
+- [x] 59. Interactive Menu Page (`/menu`) with category tabs, dietary filter chips, live search & allergen modal
+- [x] 60. Our Story & Culinary Philosophy Page (`/story`) with chef showcase
+- [x] 61. Gallery Page (`/gallery`) with filterable masonry photography grid & lightbox modal
+- [x] 62. Private Dining & Events Page (`/events`) with zone capacity cards & `/api/events` inquiry form
+- [x] 63. Contact & Location Page (`/contact`) with hours, valet/dress code notes, map & concierge form
+- [x] 64. Editorial split-screen Login (`/login`) & Register (`/register`) pages
+- [x] 65. Customer Account Portal (`/account`) with profile settings & tabbed layout
+- [x] 66. My Reservations tab in Customer Portal with QR pass modal & one-click "Re-book Favorite Table"
+- [x] 67. Verified Review Submission flow inside Customer Portal (`POST /api/reviews`)
+- [x] 68. Global Quick Reserve Drawer accessible from Navbar and Hero on any page
+- [x] 69. Optimistic UI updates & `RecoveryBanner` error-recovery banners across booking mutations
+- [x] 70. Custom `404 Not Found` editorial page & React `ErrorBoundary` fallback UI
+- [x] 71. `RouteMetaManager` for page-level document titles & smooth scroll-to-top restoration
+- [x] 72. Mobile responsiveness for SVG Floor Plan (touch-scroll container + accessible table list toggle)
+- [x] 73. Keyboard navigation & ARIA labels across modals, drawers, carousels & floor-plan buttons
+- [x] 74. Global toast notifications for booking confirmation, waitlist, cancellations & real-time table alerts
+- [x] 75. `PROGRESS.md` Phase 3 verification record (75/100 PRs)
+
+### Merged PRs — Phase 3
+
+| # | PR title |
+| --- | --- |
+| 51 | feat(client): add /reserve multi-step wizard layout and summary sidebar |
+| 52 | feat(client): add Step 1 date, party size, zone filter and time-slot grid |
+| 53 | feat(client): add interactive visual SVG floor plan in Step 2 |
+| 54 | feat(client): add Step 3 guest details, occasion selector and dietary notes |
+| 55 | feat(client): add Step 4 Signature Pre-Order selector and booking submission |
+| 56 | feat(client): add Smart Waitlist Modal and live queue status flow |
+| 57 | feat(client): add Booking Confirmation Page with QR Check-In Pass and .ics export |
+| 58 | feat(client): add /manage-booking self-service lookup, reschedule and cancel |
+| 59 | feat(client): enhance /menu with dietary filter chips and allergen detail modal |
+| 60 | feat(client): add /story Our Story and Culinary Philosophy page |
+| 61 | feat(client): add /gallery page with filterable masonry grid and lightbox |
+| 62 | feat(client): add /events private dining and live inquiry page |
+| 63 | feat(client): add /contact page with hours, valet/dress code notes and inquiry form |
+| 64 | feat(client): add editorial split-screen Login and Register pages |
+| 65 | feat(client): add /account Customer Portal with profile settings and tabs |
+| 66 | feat(client): add My Reservations tab with QR pass modal and re-book flow |
+| 67 | feat(client): add Verified Review submission flow in Customer Portal |
+| 68 | feat(client): make Quick Reserve Drawer accessible globally from Navbar and Hero |
+| 69 | feat(client): add optimistic booking updates and error-recovery banners |
+| 70 | feat(client): add editorial 404 Not Found page and React ErrorBoundary |
+| 71 | feat(client): add RouteMetaManager for document titles and scroll restoration |
+| 72 | feat(client): add mobile scroll container and list toggle to Floor Plan |
+| 73 | feat(client): add keyboard navigation and ARIA polish across carousels and floor plan |
+| 74 | feat(client): connect global toast alerts for realtime table and waitlist events |
+| 75 | docs: verify Phase 3 completion and update PROGRESS.md (75/100 PRs) |
+
+### Phase 3 verification (run from `feature/phase3-verification` after PR #74)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Server lint | `npm run lint -w server` | ✅ clean |
+| Client lint | `npm run lint -w client` | ✅ clean |
+| Client build | `npm run build -w client` | ✅ succeeds (`dist/` built in 11.48s, 2202 modules transformed) |
 
 ## Phase 4 — Polish, Testing & Deployment (PRs 76–100) ⏳
 
