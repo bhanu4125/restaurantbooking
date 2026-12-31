@@ -1,19 +1,34 @@
 import crypto from 'node:crypto';
 import mongoose from 'mongoose';
 
-export const TIME_SLOTS = Object.freeze([
-  '17:00',
-  '17:30',
-  '18:00',
-  '18:30',
-  '19:00',
-  '19:30',
-  '20:00',
-  '20:30',
-  '21:00',
-  '21:30',
-  '22:00',
-]);
+// Service runs daily from 09:00 AM to 11:00 PM with half-hourly seatings.
+export const RESTAURANT_HOURS = Object.freeze({
+  opensAt: '09:00',
+  closesAt: '23:00',
+  opensLabel: '09:00 AM',
+  closesLabel: '11:00 PM',
+  slotIntervalMinutes: 30,
+});
+
+const buildTimeSlots = ({ opensAt, closesAt, slotIntervalMinutes }) => {
+  const toMinutes = (value) => {
+    const [hours, minutes] = value.split(':').map(Number);
+    return hours * 60 + minutes;
+  };
+  const start = toMinutes(opensAt);
+  const end = toMinutes(closesAt);
+  const slots = [];
+
+  for (let minutes = start; minutes <= end; minutes += slotIntervalMinutes) {
+    const hours = String(Math.floor(minutes / 60)).padStart(2, '0');
+    const remainder = String(minutes % 60).padStart(2, '0');
+    slots.push(`${hours}:${remainder}`);
+  }
+
+  return slots;
+};
+
+export const TIME_SLOTS = Object.freeze(buildTimeSlots(RESTAURANT_HOURS));
 
 export const RESERVATION_STATUSES = Object.freeze([
   'pending',
