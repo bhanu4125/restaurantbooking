@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
+import HeroMedia from './components/landing/HeroMedia.jsx';
 import HeroTop from './components/landing/HeroTop.jsx';
 import Navbar from './components/landing/Navbar.jsx';
 import AdminRoute from './components/routing/AdminRoute.jsx';
@@ -40,6 +41,9 @@ function HomePage() {
       <main>
         {/* Hero top row */}
         <HeroTop onReserve={() => navigate('/account')} />
+
+        {/* Hero media + floating reservation card */}
+        <HeroMedia onReserve={() => navigate('/account')} />
 
         {/* Rooms */}
         <section className="border-t border-hairline bg-cream-deep/55">
