@@ -18,6 +18,30 @@ export const media = {
       alt: 'Sunlit AMBRA dining room with warm oak tables set for dinner',
     },
   },
+  story: {
+    avatars: [
+      {
+        src: unsplash('photo-1494790108377-be9c29b29330', 160),
+        alt: 'AMBRA guest smiling after dinner',
+      },
+      {
+        src: unsplash('photo-1507003211169-0a1dd7228f2d', 160),
+        alt: 'AMBRA guest enjoying an evening at the table',
+      },
+      {
+        src: unsplash('photo-1534528741775-53994a69daeb', 160),
+        alt: 'AMBRA guest raising a glass',
+      },
+      {
+        src: unsplash('photo-1500648767791-00dcc994a43e', 160),
+        alt: 'AMBRA guest at a celebration dinner',
+      },
+    ],
+    dining: {
+      src: unsplash('photo-1528605248644-14dd04022da1', 1400),
+      alt: 'Friends sharing a long, candlelit dinner at AMBRA',
+    },
+  },
 };
 
 export default media;

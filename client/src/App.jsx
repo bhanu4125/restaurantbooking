@@ -2,6 +2,7 @@ import { Navigate, Route, Routes, useNavigate } from 'react-router-dom';
 import HeroMedia from './components/landing/HeroMedia.jsx';
 import HeroTop from './components/landing/HeroTop.jsx';
 import Navbar from './components/landing/Navbar.jsx';
+import StorySocialProof from './components/landing/StorySocialProof.jsx';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
@@ -44,6 +45,16 @@ function HomePage() {
 
         {/* Hero media + floating reservation card */}
         <HeroMedia onReserve={() => navigate('/account')} />
+
+        {/* Story — left column: social proof */}
+        <section id="our-story" className="bg-cream pb-16 pt-2 sm:pb-20 lg:pb-24">
+          <div className="ambra-shell">
+            <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-20">
+              <StorySocialProof />
+              <div className="hidden lg:block" aria-hidden="true" />
+            </div>
+          </div>
+        </section>
 
         {/* Rooms */}
         <section className="border-t border-hairline bg-cream-deep/55">
