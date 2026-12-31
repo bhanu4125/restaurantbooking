@@ -3,6 +3,7 @@ import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
 import BookingConfirmationPage from './pages/BookingConfirmationPage.jsx';
+import ContactPage from './pages/ContactPage.jsx';
 import EventsPage from './pages/EventsPage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -24,6 +25,7 @@ export default function App() {
       <Route path="/story" element={<StoryPage />} />
       <Route path="/gallery" element={<GalleryPage />} />
       <Route path="/events" element={<EventsPage />} />
+      <Route path="/contact" element={<ContactPage />} />
       <Route path="/reserve" element={<ReservePage />} />
       <Route path="/reservation-confirmed" element={<BookingConfirmationPage />} />
       <Route path="/manage-booking" element={<ManageBookingPage />} />
