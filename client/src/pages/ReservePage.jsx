@@ -6,6 +6,7 @@ import Navbar from '../components/landing/Navbar.jsx';
 import ReservationSummarySidebar from '../components/reserve/ReservationSummarySidebar.jsx';
 import StepDateTime from '../components/reserve/StepDateTime.jsx';
 import StepFloorPlan from '../components/reserve/StepFloorPlan.jsx';
+import StepGuestDetails from '../components/reserve/StepGuestDetails.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { cn } from '../utils/cn.js';
 
@@ -146,6 +147,8 @@ export default function ReservePage() {
                   <StepDateTime booking={booking} onChange={updateBooking} />
                 ) : step === 2 ? (
                   <StepFloorPlan booking={booking} onSelectTable={handleSelectTable} />
+                ) : step === 3 ? (
+                  <StepGuestDetails booking={booking} onChange={updateBooking} />
                 ) : (
                   <p className="text-sm text-ink-muted">
                     Wizard step {step} container ready for interactive controls.
