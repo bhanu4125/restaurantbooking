@@ -5,6 +5,7 @@ import Footer from '../components/landing/Footer.jsx';
 import Navbar from '../components/landing/Navbar.jsx';
 import ReservationSummarySidebar from '../components/reserve/ReservationSummarySidebar.jsx';
 import StepDateTime from '../components/reserve/StepDateTime.jsx';
+import StepFloorPlan from '../components/reserve/StepFloorPlan.jsx';
 import { useAuth } from '../hooks/useAuth.js';
 import { cn } from '../utils/cn.js';
 
@@ -41,7 +42,7 @@ export default function ReservePage() {
     dietaryNotes: '',
     preOrderItems: [],
   });
-  const [selectedTable, _setSelectedTable] = useState(null);
+  const [selectedTable, setSelectedTable] = useState(null);
 
   useEffect(() => {
     if (!user) return;
@@ -56,8 +57,13 @@ export default function ReservePage() {
   const updateBooking = (patch) => {
     setBooking((prev) => ({ ...prev, ...patch }));
     if (patch.date !== undefined || patch.partySize !== undefined || patch.zone !== undefined || patch.timeSlot !== undefined) {
-      if (!patch.tableId) _setSelectedTable(null);
+      if (!patch.tableId) setSelectedTable(null);
     }
+  };
+
+  const handleSelectTable = (table) => {
+    setSelectedTable(table);
+    updateBooking({ tableId: table._id });
   };
 
   const canAdvance = () => {
@@ -138,6 +144,8 @@ export default function ReservePage() {
               <div className="mt-6">
                 {step === 1 ? (
                   <StepDateTime booking={booking} onChange={updateBooking} />
+                ) : step === 2 ? (
+                  <StepFloorPlan booking={booking} onSelectTable={handleSelectTable} />
                 ) : (
                   <p className="text-sm text-ink-muted">
                     Wizard step {step} container ready for interactive controls.
