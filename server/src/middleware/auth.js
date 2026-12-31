@@ -41,6 +41,32 @@ export const protect = async (req, _res, next) => {
 };
 
 /**
+ * Attaches `req.user` when a valid session is present, but never rejects the
+ * request. Used on public endpoints that behave slightly differently for
+ * signed-in guests (for example, linking a new reservation to their account).
+ */
+export const optionalAuth = async (req, _res, next) => {
+  const token = extractToken(req);
+
+  if (!token) {
+    return next();
+  }
+
+  try {
+    const payload = verifyAccessToken(token);
+    const user = await User.findById(payload.sub);
+    if (user && user.isActive) {
+      req.user = user;
+      req.auth = { token, payload };
+    }
+  } catch {
+    // Ignore invalid / expired tokens on optional-auth routes.
+  }
+
+  return next();
+};
+
+/**
  * Role-based access control. Must run after `protect`.
  * Usage: router.delete('/:id', protect, restrictTo('admin'), handler)
  */
