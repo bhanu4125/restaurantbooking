@@ -8,6 +8,7 @@ import ManageBookingPage from './pages/ManageBookingPage.jsx';
 import MenuPage from './pages/MenuPage.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import ReservePage from './pages/ReservePage.jsx';
+import StoryPage from './pages/StoryPage.jsx';
 import StyleguidePage from './pages/StyleguidePage.jsx';
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/menu" element={<MenuPage />} />
+      <Route path="/story" element={<StoryPage />} />
       <Route path="/reserve" element={<ReservePage />} />
       <Route path="/reservation-confirmed" element={<BookingConfirmationPage />} />
       <Route path="/manage-booking" element={<ManageBookingPage />} />
