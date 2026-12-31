@@ -3,6 +3,7 @@ import HeroMedia from './components/landing/HeroMedia.jsx';
 import HeroTop from './components/landing/HeroTop.jsx';
 import Navbar from './components/landing/Navbar.jsx';
 import StorySocialProof from './components/landing/StorySocialProof.jsx';
+import StoryStatement from './components/landing/StoryStatement.jsx';
 import AdminRoute from './components/routing/AdminRoute.jsx';
 import ProtectedRoute from './components/routing/ProtectedRoute.jsx';
 import { useRealtimeTables } from './hooks/useRealtimeTables.js';
@@ -51,7 +52,7 @@ function HomePage() {
           <div className="ambra-shell">
             <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14 xl:gap-20">
               <StorySocialProof />
-              <div className="hidden lg:block" aria-hidden="true" />
+              <StoryStatement />
             </div>
           </div>
         </section>
