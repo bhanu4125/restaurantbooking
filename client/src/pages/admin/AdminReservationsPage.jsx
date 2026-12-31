@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { RotateCcw, Search } from 'lucide-react';
+import { Download, RotateCcw, Search } from 'lucide-react';
 import Badge from '../../components/ui/Badge.jsx';
 import { useToast } from '../../hooks/useToast.js';
 import api from '../../services/api.js';
 import { queryKeys } from '../../services/queryKeys.js';
+import { downloadCsv } from '../../utils/csvExport.js';
 
 const ZONES = [
   'All Zones',
@@ -104,16 +105,54 @@ export default function AdminReservationsPage() {
           <h1 className="mt-1 font-display text-4xl uppercase text-ink">Reservations Manager</h1>
         </div>
 
-        {(dateFilter || zoneFilter !== 'All Zones' || statusFilter !== 'all' || search) && (
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={clearFilters}
-            className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-burgundy"
+            disabled={filtered.length === 0}
+            onClick={() =>
+              downloadCsv({
+                filename: `ambra-reservations-${new Date().toISOString().slice(0, 10)}.csv`,
+                headers: [
+                  { key: 'confirmationCode', label: 'Code' },
+                  { key: 'guestName', label: 'Guest' },
+                  { key: 'guestEmail', label: 'Email' },
+                  { key: 'partySize', label: 'Party Size' },
+                  { key: 'date', label: 'Date' },
+                  { key: 'timeSlot', label: 'Time Slot' },
+                  { key: 'table', label: 'Table' },
+                  { key: 'zone', label: 'Zone' },
+                  { key: 'status', label: 'Status' },
+                ],
+                rows: filtered.map((r) => ({
+                  confirmationCode: r.confirmationCode,
+                  guestName: r.guestName,
+                  guestEmail: r.guestEmail,
+                  partySize: r.partySize,
+                  date: String(r.date || '').slice(0, 10),
+                  timeSlot: r.timeSlot,
+                  table: r.tableId?.tableNumber || '',
+                  zone: r.tableId?.zone || '',
+                  status: r.status,
+                })),
+              })
+            }
+            className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-ink transition hover:border-burgundy hover:text-burgundy disabled:opacity-40"
           >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            Reset Filters
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            Export CSV
           </button>
-        )}
+
+          {(dateFilter || zoneFilter !== 'All Zones' || statusFilter !== 'all' || search) && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-burgundy"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              Reset Filters
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Filters */}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { Download } from 'lucide-react';
 import {
   Area,
   AreaChart,
@@ -17,6 +18,7 @@ import {
 import api from '../../services/api.js';
 import { queryKeys } from '../../services/queryKeys.js';
 import { cn } from '../../utils/cn.js';
+import { downloadCsv } from '../../utils/csvExport.js';
 
 const WINDOWS = [7, 14, 30];
 const ZONE_COLORS = ['#7A1C1C', '#B08D57', '#3F6B4F', '#181615'];
@@ -57,7 +59,7 @@ export default function AdminAnalyticsPage() {
           <h1 className="mt-1 font-display text-4xl uppercase text-ink">Analytics Overview</h1>
         </div>
 
-        <div className="flex gap-2" role="group" aria-label="Analytics time window">
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Analytics time window">
           {WINDOWS.map((w) => (
             <button
               key={w}
@@ -73,6 +75,28 @@ export default function AdminAnalyticsPage() {
               {w} Days
             </button>
           ))}
+          <button
+            type="button"
+            disabled={dailySeries.length === 0}
+            onClick={() =>
+              downloadCsv({
+                filename: `ambra-analytics-${days}d-${new Date().toISOString().slice(0, 10)}.csv`,
+                headers: [
+                  { key: 'date', label: 'Date' },
+                  { key: 'dayOfWeek', label: 'Day' },
+                  { key: 'covers', label: 'Covers' },
+                  { key: 'reservations', label: 'Bookings' },
+                  { key: 'cancelled', label: 'Cancelled' },
+                  { key: 'noShow', label: 'No-Show' },
+                ],
+                rows: dailySeries,
+              })
+            }
+            className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-ink transition hover:border-burgundy hover:text-burgundy disabled:opacity-40"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            Export CSV
+          </button>
         </div>
       </div>
 
