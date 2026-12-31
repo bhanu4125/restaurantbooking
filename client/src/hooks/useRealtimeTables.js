@@ -47,12 +47,17 @@ export const REALTIME_EVENTS = Object.freeze(Object.keys(REALTIME_EVENT_KEYS));
  *   lastEvent: { type: string, payload: unknown, at: number } | null,
  * }}
  */
-export function useRealtimeTables({ enabled = true } = {}) {
+export function useRealtimeTables({ enabled = true, onEvent } = {}) {
   const queryClient = useQueryClient();
   const [status, setStatus] = useState(enabled ? 'connecting' : 'disconnected');
   const [socketId, setSocketId] = useState(null);
   const [lastEvent, setLastEvent] = useState(null);
   const hasConnectedRef = useRef(false);
+  const onEventRef = useRef(onEvent);
+
+  useEffect(() => {
+    onEventRef.current = onEvent;
+  }, [onEvent]);
 
   useEffect(() => {
     if (!enabled) {
@@ -93,6 +98,7 @@ export function useRealtimeTables({ enabled = true } = {}) {
       eventHandlers[eventName] = (payload) => {
         setLastEvent({ type: eventName, payload, at: Date.now() });
         invalidateKeys(REALTIME_EVENT_KEYS[eventName]);
+        onEventRef.current?.(eventName, payload);
       };
       socket.on(eventName, eventHandlers[eventName]);
     });
