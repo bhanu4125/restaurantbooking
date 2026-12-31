@@ -8,10 +8,10 @@ Target: **100 commits / 100 PRs across 4 phases** · quality bar: **7+/10**.
 | Phase | Scope | PRs | Status |
 | --- | --- | --- | --- |
 | Phase 1 | Foundation: monorepo, database, auth, validation, errors, seed, client scaffold, UI primitives | 25 / 25 | ✅ Complete |
-| Phase 2 | Guest & host experiences (coming next) | 0 / 25 | ⏳ Pending |
+| Phase 2 | Backend REST + Socket.IO APIs & warm editorial AMBRA landing page | 25 / 25 | ✅ Complete |
 | Phase 3 | Admin operations & analytics (coming next) | 0 / 25 | ⏳ Pending |
 | Phase 4 | Polish, testing, performance, deployment (coming next) | 0 / 25 | ⏳ Pending |
-| **Total** | | **25 / 100** | 🚀 Phase 1 shipped |
+| **Total** | | **50 / 100** | 🚀 Phase 2 shipped |
 
 ## Phase 1 — Foundation (PRs 1–25) ✅
 
@@ -134,11 +134,71 @@ Open `http://localhost:5173` — the editorial landing page is live, and
   reference, design tokens, environment variables, scripts, roadmap and definition
   of done.
 
-## Phase 2 — Guest & Host Experiences (PRs 26–50) ⏳
+## Phase 2 — Backend APIs & Editorial Landing Page (PRs 26–50) ✅
 
-Next: public menu and rooms, availability search, reservation wizard with
-pre-orders, guest account and booking management, waitlist, reviews and event
-inquiries, host floor plan and arrival flow.
+- [x] 26. Reservation availability service (09:00 AM–11:00 PM slots, party size, dining zone)
+- [x] 27. Reservation controller & `/api/reservations` routes (atomic double-booking check, lookup, reschedule, cancel, my-bookings)
+- [x] 28. Table controller & `/api/tables` routes (floor plan, live status toggle)
+- [x] 29. Menu controller & `/api/menu` routes (filters, search, admin CRUD)
+- [x] 30. Waitlist controller & `/api/waitlist` routes (join, queue position, promote-to-reservation)
+- [x] 31. Reviews controller & `/api/reviews` routes (featured reviews, stats, verified guest submission)
+- [x] 32. Private Events Inquiry controller `/api/events` & Newsletter subscription `/api/newsletter`
+- [x] 33. Admin Analytics service & `/api/admin/analytics` endpoint
+- [x] 34. Server Socket.IO integration (`table:updated`, `reservation:created`, `waitlist:updated`)
+- [x] 35. Client Socket.IO hook (`useRealtimeTables`) & TanStack Query invalidation bridge
+- [x] 36. Editorial Navbar (`Menu`, `Our Story`, centered `AMBRA`, `Gallery`, `Contact`, `My Bookings`/`Admin`, mobile drawer)
+- [x] 37. Hero Section (Top Row): condensed uppercase headline with inline dining pill, basil leaf accent & `Reserve a Table` CTA
+- [x] 38. Hero Section (Media & Floating Card): full-width sunlit dining room with anchored `"Make a Reservation"` card
+- [x] 39. Story & Social Proof Section (Left Column): overlapping diner avatars, `2K` badge, `4.8/5` rating & lifestyle photo
+- [x] 40. Story & Metrics Section (Right Column): uppercase statement & 3-column metrics strip
+- [x] 41. Signature Menu Preview (`"A TASTE WORTH REMEMBERING."`) backed live by `/api/menu?signature=true`
+- [x] 42. `"OUR ENVIRONMENT"` interactive dining zone list & asymmetric bento photography grid
+- [x] 43. `"SOMETHING FOR EVERY OCCASION."` category carousel linking to filtered `/menu`
+- [x] 44. `"LOVED BY THOSE WHO DINE WITH US."` guest testimonials carousel backed by `/api/reviews`
+- [x] 45. Editorial Footer with hours, location, interactive newsletter signup & quick links
+- [x] 46. `EditorialReveal` Framer Motion scroll-reveal wrappers across landing sections
+- [x] 47. Curated Unsplash media manifest (`client/src/data/media.js`) & `EditorialImage` graceful fallbacks
+- [x] 48. `HomePage.jsx` wired with live API hydration, skeleton loaders & `QuickBookDrawer`
+- [x] 49. Responsive layout refinements for mobile & tablet breakpoints + smooth anchor scrolling
+- [x] 50. `PROGRESS.md` Phase 2 verification record (50/100 PRs)
+
+### Merged PRs — Phase 2
+
+| # | PR title |
+| --- | --- |
+| 26 | feat(server): add reservation availability service with 09:00-23:00 seating grid |
+| 27 | feat(server): add reservation controller and routes with atomic double-booking guard |
+| 28 | feat(server): add table floor-plan controller and live status toggle routes |
+| 29 | feat(server): add menu controller and routes with filters and admin CRUD |
+| 30 | feat(server): add waitlist controller and routes with queue position and promotion |
+| 31 | feat(server): add reviews controller and routes with stats and verified guest submissions |
+| 32 | feat(server): add private events inquiry and newsletter subscription APIs |
+| 33 | feat(server): add admin analytics service with covers, peak hours, zone occupancy and top dishes |
+| 34 | feat(server): integrate Socket.IO realtime broadcasts for tables, reservations and waitlist |
+| 35 | feat(client): add Socket.IO client hook with TanStack Query invalidation bridge |
+| 36 | feat(client): add editorial AMBRA navbar with centered wordmark and mobile drawer |
+| 37 | feat(client): add editorial hero headline with inline dining pill and reserve CTA |
+| 38 | feat(client): add full-width hero dining photo with floating reservation card |
+| 39 | feat(client): add story social proof with diner avatars, 2K badge and 4.8/5 rating |
+| 40 | feat(client): add story statement with years, dishes and awards metrics strip |
+| 41 | feat(client): add signature menu preview with live signature dishes and seed rename |
+| 42 | feat(client): add interactive environment zone list with asymmetric bento photo grid |
+| 43 | feat(client): add occasion category carousel and filtered menu page |
+| 44 | feat(client): add guest testimonials with live reviews carousel and floating quote card |
+| 45 | feat(client): add editorial footer with hours, location and newsletter signup |
+| 46 | feat(client): add EditorialReveal Framer Motion scroll-reveal wrappers |
+| 47 | feat(client): add graceful media fallbacks and EditorialImage component |
+| 48 | feat(client): wire HomePage with live hydration, skeleton loaders and QuickBookDrawer |
+| 49 | feat(client): refine mobile and tablet responsive layouts and anchor scroll |
+| 50 | docs: verify Phase 2 completion and update PROGRESS.md (50/100 PRs) |
+
+### Phase 2 verification (run from `feature/phase2-verification` after PR #49)
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Server lint | `npm run lint -w server` | ✅ clean |
+| Client lint | `npm run lint -w client` | ✅ clean |
+| Client build | `npm run build -w client` | ✅ succeeds (`dist/` built in 4.09s, vendor chunks split) |
 
 ## Phase 3 — Admin Operations & Analytics (PRs 51–75) ⏳
 
